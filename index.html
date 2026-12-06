@@ -48,12 +48,22 @@
       border-radius: 10px;
       padding: 20px;
     }
+    .card.flagship {
+      border-color: rgba(110, 168, 254, 0.55);
+      background: linear-gradient(180deg, rgba(110, 168, 254, 0.06), var(--surface) 42%);
+    }
     .card-top {
       display: flex; flex-wrap: wrap; justify-content: space-between;
       align-items: center; gap: 10px; margin-bottom: 8px;
     }
     .period { color: var(--muted); font-size: 0.88rem; }
+    .title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .title { margin: 0; font-size: 1.15rem; }
+    .flagship-pill {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--accent); border: 1px solid rgba(110, 168, 254, 0.45);
+      background: rgba(110, 168, 254, 0.12); padding: 2px 8px; border-radius: 999px;
+    }
     .badge {
       font-size: 0.78rem; padding: 3px 9px; border-radius: 999px;
       border: 1px solid var(--line); background: var(--surface-2);
@@ -83,7 +93,7 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="./">>_ Renazzard</a>
+      <a class="brand" href="./">&gt;_ Renazzard</a>
       <nav class="contacts">
         <a href="tel:+36709422058">+36 70 942 20 58</a>
         <a href="mailto:tajthydesign@gmail.com">tajthydesign@gmail.com</a>
@@ -95,8 +105,8 @@
       <h1>Renazzard</h1>
       <p><strong>Célzott digitális eszközök és niche megoldások valós munkafolyamatokra.</strong></p>
       <p>
-        Tajthy Renátó vagyok, belsőépítész. A tervezői, kivitelezői és alkotói munkában felmerülő
-        konkrét súrlódásokra fejlesztek fókuszált webes eszközöket és bővítményeket, felesleges rendszer-bonyolítás nélkül.
+        Tajthy Renátó vagyok, belsőépítész. A munkámban és a hétköznapokban felmerülő konkrét
+        problémákra fejlesztek fókuszált webes eszközöket és bővítményeket, felesleges bonyolítás nélkül.
       </p>
     </section>
 
@@ -109,14 +119,16 @@
             <span class="period">2026. június</span>
             <span class="badge active">Működő, aktív</span>
           </div>
-          <h3 class="title">Fal Mögött</h3>
+          <div class="title-group">
+            <h3 class="title">Fal Mögött</h3>
+          </div>
           <div class="tags">
             <span class="tag">weboldal</span>
-            <span class="tag">szakmai közösség</span>
+            <span class="tag">közösség</span>
             <span class="tag">UX</span>
           </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Hogyan adjak közös, zajmentes felületet az építőiparban és az ingatlanpiacon dolgozóknak?</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>Fókuszált információs oldallal indult a közösségépítés, amely fokozatosan bővült belépéssel, regisztrációval és szakmai keresővel.</span></div>
+          <div class="row"><strong>Kihívás:</strong> <span>Hogyan adjak közös felületet az építőiparban és az ingatlanpiacon dolgozóknak?</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>Egyszerű információs oldallal indultam a közösségépítéshez. Ahogy nőtt a felület, bekerült a belépés, a regisztráció és a kereső is.</span></div>
           <div class="actions"><a class="btn" href="https://www.falmogott.hu" target="_blank" rel="noopener">Weboldal</a></div>
         </article>
 
@@ -125,14 +137,16 @@
             <span class="period">Szeptember</span>
             <span class="badge active">Működő, aktív</span>
           </div>
-          <h3 class="title">Star Pause</h3>
-          <div class="tags">
-            <span class="tag">interakció</span>
-            <span class="tag">fókusz</span>
-            <span class="tag">UI dizájn</span>
+          <div class="title-group">
+            <h3 class="title">Star Pause</h3>
           </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Hogyan építhető fel egy rövid, kétperces vizuális fókusz- és pihenőfelület felesleges menük nélkül?</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>Letisztult interaktív csillagkép-rajzoló felület, amely az első működő prototípusa volt a minimál, azonnali visszajelzésre épülő webes interakcióknak.</span></div>
+          <div class="tags">
+            <span class="tag">játék</span>
+            <span class="tag">interakció</span>
+            <span class="tag">játékdizájn</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>A gyerekkorom játékainak hangulatából szerettem volna egy egyszerű, végigjátszható koncepciót építeni.</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>A felbukkanó csillagokra kattintva csillagképeket rajzolhatsz ki. Ez volt az első próbám arra, hogy egy játékötletből működő játék legyen.</span></div>
         </article>
 
         <article class="card">
@@ -140,7 +154,9 @@
             <span class="period">Október</span>
             <span class="badge dropped">Félbehagyott</span>
           </div>
-          <h3 class="title">IncognitoPrice</h3>
+          <div class="title-group">
+            <h3 class="title">IncognitoPrice</h3>
+          </div>
           <div class="tags">
             <span class="tag">Chrome extension</span>
             <span class="tag">ár-összehasonlítás</span>
@@ -154,10 +170,122 @@
             <span class="period">Október</span>
             <span class="badge broken">Működő, hibás</span>
           </div>
-          <h3 class="title">StepSnap</h3>
+          <div class="title-group">
+            <h3 class="title">StepSnap</h3>
+          </div>
           <div class="tags">
             <span class="tag">Chrome extension</span>
-            <span class="tag">folyamat-dokumentáció</span>
+            <span class="tag">oktatás</span>
             <span class="tag">UI</span>
           </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Valakinek meg akartam mutatni, hogyan regisztráljon egy weboldalon
+          <div class="row"><strong>Kihívás:</strong> <span>Valakinek meg akartam mutatni, hogyan regisztráljon egy weboldalon. Készítettem hozzá egy saját eszközt a lépések rögzítésére.</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>A kattintásokból képernyőképes útmutató épül. A lépéseket szerkesztheted, törölheted és átrendezheted, kitakarhatod az érzékeny részleteket, és visszavonhatod a változtatásokat.</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="period">November</span>
+            <span class="badge wip">Folyamatban</span>
+          </div>
+          <div class="title-group">
+            <h3 class="title">Launching Card</h3>
+          </div>
+          <div class="tags">
+            <span class="tag">webes eszköz</span>
+            <span class="tag">UX</span>
+            <span class="tag">kártyadizájn</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>Egy koncertjegy-vásárlásnál feltűnt, mennyire más érzés várni az értékesítés napjára, a virtuális sorban állni, majd a megszerzett jeggyel hónapokig várni a koncertre.</span></div>
+          <div class="row"><strong>Ötlet:</strong> <span>Ingyenes, személyre szabható online kártyán dolgozom, amely eltesz valamit ebből az élményből. Azt a pillanatot keresem, amikor már jó visszagondolni arra is, mennyire vártuk.</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="period">November</span>
+            <span class="badge active">Működő, aktív</span>
+          </div>
+          <div class="title-group">
+            <h3 class="title">Fotómentő</h3>
+          </div>
+          <div class="tags">
+            <span class="tag">weboldal</span>
+            <span class="tag">fotórestaurálás</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>Hogyan őrizzük meg a régi családi fényképeken látható emlékeket, ha a fotók sérültek vagy megfakultak?</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>Weboldalt készítettem a családi fotók helyreállításához. Az oldal bemutatja, hogyan készül a fotómentés.</span></div>
+        </article>
+
+        <article class="card flagship">
+          <div class="card-top">
+            <span class="period">December</span>
+            <span class="badge active">Működő, aktív</span>
+          </div>
+          <div class="title-group">
+            <h3 class="title">FurniPick</h3>
+            <span class="flagship-pill">Zászlóshajó</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Chrome extension</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Codex</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>Tervezőként sok bútort válogatok webshopokból. A képek és a linkek könnyen szétszóródnak, így később újra meg kell keresni, melyik darabot melyik helyiséghez néztem ki.</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>A bővítmény a fotókat és a terméklinkeket helyiségenként menti visszakereshető táblára. A válogatás Excelbe vagy PDF-be exportálható.</span></div>
+          <div class="row"><strong>Fejlesztés:</strong> <span>Itt már külön követtem a hibákat, az új ötleteket, az elvégzett feladatokat és a dizájndöntéseket. A rétegezett mappaszerkezet segít, hogy egy ötletből pontos fejlesztési feladat legyen, és a projekthez később is könnyű legyen visszatérni.</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="period">Folyamatban</span>
+            <span class="badge wip">Folyamatban</span>
+          </div>
+          <div class="title-group">
+            <h3 class="title">SARAPOP</h3>
+          </div>
+          <div class="tags">
+            <span class="tag">webshop</span>
+            <span class="tag">e-kereskedelem</span>
+            <span class="tag">UI</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>Saját webáruházat szeretnék készíteni a kislányomnak.</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>A SARAPOP klasszikus webshopnak készül.</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="period">December</span>
+            <span class="badge wip">Folyamatban</span>
+          </div>
+          <div class="title-group">
+            <h3 class="title">sPakli</h3>
+          </div>
+          <div class="tags">
+            <span class="tag">webes eszköz</span>
+            <span class="tag">szakmai beszélgetésindító</span>
+            <span class="tag">valós idejű UI</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>Szakmai találkozókon (építészek, kivitelezők, fejlesztők között) hogyan indítható be gyorsan a valódi beszélgetés nyomtatott kártyák és mesterkélt játékmesterkedés nélkül?</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>Mobilról azonnal megnyitható, közös szobás kártyahúzó felület (<code>launchingcard.com/spakli</code>), amely egyszerű témákkal indít beszélgetést. Első élő próba: december 12.</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="period">December</span>
+            <span class="badge wip">Folyamatban</span>
+          </div>
+          <div class="title-group">
+            <h3 class="title">TAKE1 (TAKEONE)</h3>
+          </div>
+          <div class="tags">
+            <span class="tag">webalkalmazás</span>
+            <span class="tag">zenei munkafolyamat</span>
+            <span class="tag">MVP</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>Félkész dalötletek és próbafelvételek szétesnek a Messenger-chatek és Drive-mappák között, így elvész a verziók sorrendje és a kontextus.</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>Zárt, időrendi dal-szál (<code>#1</code>, <code>#2</code>, <code>#3</code>...), amely egyetlen tiszta idővonalon tartja a hangfelvételeket és a rövid alkotói jegyzeteket felesleges keverőpult-funkciók nélkül.</span></div>
+        </article>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
