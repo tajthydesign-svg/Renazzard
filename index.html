@@ -1,220 +1,163 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hu">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Renazzard – Toolok, kisebb bővítmények és játékok.">
-  <meta name="theme-color" content="#111513">
-  <title>Renazzard – Toolok, bővítmények és játékok</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renazzard – Célzott digitális eszközök és niche megoldások</title>
   <style>
     :root {
-      color-scheme: dark;
-      --background: #111513;
-      --text: #eef4ed;
-      --muted: #a3afa7;
-      --accent: #a9edb7;
-      --line: #303b33;
-      --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1e222b;
+      --text: #eef1f6;
+      --muted: #9aa3b2;
+      --line: #282e3a;
+      --accent: #6ea8fe;
+      --ok: #38b27b;
+      --warn: #e5a93c;
+      --bad: #e05d5d;
     }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 700; letter-spacing: 0.02em; text-decoration: none; color: var(--text); }
+    .contacts { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
+    .contacts a { color: var(--muted); text-decoration: none; }
+    .contacts a:hover { color: var(--text); }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
-    h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
-    a { color: var(--accent); text-underline-offset: .25em; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-    .wrap { width: min(100% - 3rem, 55rem); margin-inline: auto; }
-    nav { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 4.75rem; border-bottom: 1px solid var(--line); font: .9rem var(--mono); }
-    .home { display: inline-flex; gap: .65rem; align-items: center; color: var(--text); text-decoration: none; }
-    .prompt { color: var(--accent); font-weight: 700; }
-    .github { color: var(--muted); }
-    .github:hover, .project-link:hover { color: var(--text); }
-    .intro { padding-block: clamp(3.1rem, 8vw, 6rem); }
-    .intro h1 { margin-bottom: .85rem; font: 650 clamp(2.4rem, 8vw, 5rem)/1.08 var(--mono); letter-spacing: -.075em; }
-    .intro p { color: var(--muted); font-size: clamp(1.05rem, 2.6vw, 1.4rem); }
-    .intro .bio { max-width: 39rem; margin-top: 1.15rem; color: var(--text); font-size: 1rem; }
-    .contact { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; margin-top: .75rem; font: .9rem/1.5 var(--mono); }
-    .projects { padding-bottom: 3rem; }
-    .projects h2 { margin-bottom: .9rem; color: var(--accent); font: 600 .95rem/1.5 var(--mono); }
-    .legend { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; list-style: none; padding: 0; margin-bottom: 1.5rem; }
-    .timeline { list-style: none; padding: 0; }
-    .entry { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem; }
-    .date { padding-top: 1.45rem; color: var(--accent); font: .9rem/1.5 var(--mono); }
-    .project {
-      position: relative;
-      padding: 1.3rem 0 1.6rem 1.65rem;
-      border-inline-start: 1px solid var(--line);
+    .hero { padding: 36px 0 28px; border-bottom: 1px solid var(--line); }
+    .hero h1 { margin: 0 0 10px; font-size: 2.1rem; }
+    .hero p { margin: 8px 0 0; color: var(--muted); max-width: 68ch; }
+
+    h2 { margin: 36px 0 16px; font-size: 1.25rem; }
+
+    .timeline { display: grid; gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
     }
-    .project::before { content: ""; position: absolute; inset: 1.78rem auto auto -.26rem; width: .48rem; height: .48rem; border-radius: 50%; background: var(--state); }
-    .project header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .65rem; }
-    .project h3 { display: flex; align-items: center; gap: .55rem; font: 600 1.25rem/1.4 var(--mono); }
-    .project-icon { flex: none; width: 1.5rem; height: 1.5rem; color: var(--state); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin-top: .55rem; list-style: none; }
-    .tags li { padding: .12rem .45rem; border: 1px solid var(--line); border-radius: .25rem; color: var(--muted); font: .75rem/1.5 var(--mono); }
-    .status { color: var(--state); white-space: nowrap; font: .875rem/1.5 var(--mono); }
-    .active { --state: #a9edb7; }
-    .abandoned { --state: #ff9898; }
-    .buggy { --state: #9dc9ff; }
-    .in-progress { --state: #ffc085; }
-    .project dl { margin-top: .65rem; }
-    .project dt { margin-top: .65rem; color: var(--text); font-weight: 650; }
-    .project dd { max-width: 41rem; color: var(--muted); }
-    .project-link { display: inline-block; margin-top: .8rem; font: .875rem/1.5 var(--mono); }
-    .entry-undated .project { grid-column: -2 / -1; }
-    @media (max-width: 38rem) {
-      .wrap { width: calc(100% - 2rem); }
-      .entry { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .date { padding-block: 1.1rem .2rem; }
-      .project { padding: .65rem 0 1.1rem 1rem; }
-      .project::before { top: 1.15rem; }
+    .card-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 8px;
     }
+    .period { color: var(--muted); font-size: 0.88rem; }
+    .title { margin: 0; font-size: 1.15rem; }
+    .badge {
+      font-size: 0.78rem; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface-2);
+    }
+    .badge.active { color: var(--ok); border-color: rgba(56, 178, 123, 0.35); }
+    .badge.wip { color: var(--warn); border-color: rgba(229, 169, 60, 0.35); }
+    .badge.broken { color: var(--bad); border-color: rgba(224, 93, 93, 0.35); }
+    .badge.dropped { color: var(--muted); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+    .tag {
+      font-size: 0.78rem; color: var(--muted);
+      background: var(--surface-2); padding: 2px 8px; border-radius: 6px;
+    }
+    .row { margin: 8px 0; font-size: 0.95rem; }
+    .row strong { color: var(--text); }
+    .row span { color: var(--muted); }
+    .actions { margin-top: 14px; }
+    .btn {
+      display: inline-block; font-size: 0.88rem; color: var(--accent);
+      text-decoration: none; padding: 6px 12px; border-radius: 7px;
+      border: 1px solid rgba(110, 168, 254, 0.35); background: rgba(110, 168, 254, 0.08);
+    }
+    .btn:hover { background: rgba(110, 168, 254, 0.16); }
   </style>
 </head>
 <body>
-  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
-    <symbol id="icon-community" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m5 8v-2a4 4 0 0 0-3-3.8"/></symbol>
-    <symbol id="icon-stars" viewBox="0 0 24 24"><path d="m6 16 5-9 7 5"/><circle cx="5" cy="18" r="2"/><circle cx="11" cy="5" r="2"/><circle cx="20" cy="13" r="2"/></symbol>
-    <symbol id="icon-price" viewBox="0 0 24 24"><path d="M3 4h8l10 10-7 7L4 11z"/><circle cx="8" cy="8" r="1"/></symbol>
-    <symbol id="icon-steps" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M11 8h5m-5 4h5m-5 4h5M8 8h.01M8 12h.01M8 16h.01"/></symbol>
-    <symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zm11 0v2m0 3v2m0 3v2"/></symbol>
-    <symbol id="icon-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 4-4 6 6"/></symbol>
-    <symbol id="icon-chair" viewBox="0 0 24 24"><path d="M6 11V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4m-12 0a2 2 0 1 0-4 0v4a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-4a2 2 0 1 0-4 0v2H6zm-1 7v2m14-2v2"/></symbol>
-    <symbol id="icon-shop" viewBox="0 0 24 24"><path d="M5 8h14l2 12H3zm4 1V6a3 3 0 0 1 6 0v3"/></symbol>
-  </svg>
-  <header class="wrap">
-    <nav aria-label="Fő navigáció">
-      <a class="home" href="./"><span class="prompt" aria-hidden="true">&gt;_</span> Renazzard</a>
-      <a class="github" href="https://github.com/tajthydesign-svg">GitHub</a>
-    </nav>
-    <div class="intro">
-      <h1>Renazzard</h1>
-      <p>Toolok, kisebb bővítmények és játékok.</p>
-      <p class="bio">Tajthy Renátó vagyok, belsőépítész. A munkámban és a hétköznapokban felmerülő problémákra fejlesztek digitális eszközöket AI segítségével.</p>
-      <address class="contact" aria-label="Kapcsolat">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">>_ Renazzard</a>
+      <nav class="contacts">
         <a href="tel:+36709422058">+36 70 942 20 58</a>
         <a href="mailto:tajthydesign@gmail.com">tajthydesign@gmail.com</a>
-      </address>
-    </div>
-  </header>
-  <main class="wrap projects" id="projektek">
-    <h2>Projektidővonal</h2>
-    <ul class="legend" aria-label="Projektstátuszok">
-      <li class="status active">Működő, aktív</li>
-      <li class="status buggy">Működő, hibás</li>
-      <li class="status in-progress">Folyamatban</li>
-      <li class="status abandoned">Félbehagyott</li>
-    </ul>
-    <ol class="timeline">
-      <li class="entry">
-        <time class="date" datetime="2026-06">2026. június</time>
-        <article class="project active">
-          <header><h3><svg class="project-icon" aria-hidden="true"><use href="#icon-community"></use></svg>Fal Mögött</h3><span class="status">Működő, aktív</span></header>
-          <ul class="tags" aria-label="Címkék"><li>weboldal</li><li>közösség</li><li>UX</li></ul>
-          <dl>
-            <dt>Kihívás</dt>
-            <dd>Hogyan adjak közös felületet az építőiparban és az ingatlanpiacon dolgozóknak?</dd>
-            <dt>Megoldás</dt>
-            <dd>Egyszerű információs oldallal indultam a közösségépítéshez. Ahogy nőtt a felület, bekerült a belépés, a regisztráció és a kereső is.</dd>
-          </dl>
-          <a class="project-link" href="https://falmogott.hu/" aria-label="A Fal Mögött oldal megnyitása">Weboldal</a>
+        <a href="https://github.com/tajthydesign-svg" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Renazzard</h1>
+      <p><strong>Célzott digitális eszközök és niche megoldások valós munkafolyamatokra.</strong></p>
+      <p>
+        Tajthy Renátó vagyok, belsőépítész. A tervezői, kivitelezői és alkotói munkában felmerülő
+        konkrét súrlódásokra fejlesztek fókuszált webes eszközöket és bővítményeket, felesleges rendszer-bonyolítás nélkül.
+      </p>
+    </section>
+
+    <main>
+      <h2>Projektidővonal</h2>
+
+      <div class="timeline">
+        <article class="card">
+          <div class="card-top">
+            <span class="period">2026. június</span>
+            <span class="badge active">Működő, aktív</span>
+          </div>
+          <h3 class="title">Fal Mögött</h3>
+          <div class="tags">
+            <span class="tag">weboldal</span>
+            <span class="tag">szakmai közösség</span>
+            <span class="tag">UX</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>Hogyan adjak közös, zajmentes felületet az építőiparban és az ingatlanpiacon dolgozóknak?</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>Fókuszált információs oldallal indult a közösségépítés, amely fokozatosan bővült belépéssel, regisztrációval és szakmai keresővel.</span></div>
+          <div class="actions"><a class="btn" href="https://www.falmogott.hu" target="_blank" rel="noopener">Weboldal</a></div>
         </article>
-      </li>
-      <li class="entry">
-        <time class="date" datetime="2026-09">Szeptember</time>
-        <article class="project active">
-          <header><h3><svg class="project-icon" aria-hidden="true"><use href="#icon-stars"></use></svg>Star Pause</h3><span class="status">Működő, aktív</span></header>
-          <ul class="tags" aria-label="Címkék"><li>játék</li><li>interakció</li><li>játékdizájn</li></ul>
-          <dl>
-            <dt>Kihívás</dt>
-            <dd>A gyerekkorom játékainak hangulatából szerettem volna egy egyszerű, végigjátszható koncepciót építeni.</dd>
-            <dt>Megoldás</dt>
-            <dd>A felbukkanó csillagokra kattintva csillagképeket rajzolhatsz ki. Ez volt az első próbám arra, hogy egy játékötletből működő játék legyen.</dd>
-          </dl>
-          <a class="project-link" href="https://star-pause.tajthydesign.workers.dev/" aria-label="Star Pause játék indítása">Játék indítása</a>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="period">Szeptember</span>
+            <span class="badge active">Működő, aktív</span>
+          </div>
+          <h3 class="title">Star Pause</h3>
+          <div class="tags">
+            <span class="tag">interakció</span>
+            <span class="tag">fókusz</span>
+            <span class="tag">UI dizájn</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>Hogyan építhető fel egy rövid, kétperces vizuális fókusz- és pihenőfelület felesleges menük nélkül?</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>Letisztult interaktív csillagkép-rajzoló felület, amely az első működő prototípusa volt a minimál, azonnali visszajelzésre épülő webes interakcióknak.</span></div>
         </article>
-      </li>
-      <li class="entry">
-        <time class="date" datetime="2026-10">Október</time>
-        <article class="project abandoned">
-          <header><h3><svg class="project-icon" aria-hidden="true"><use href="#icon-price"></use></svg>IncognitoPrice</h3><span class="status">Félbehagyott</span></header>
-          <ul class="tags" aria-label="Címkék"><li>Chrome extension</li><li>ár-összehasonlítás</li></ul>
-          <dl>
-            <dt>Kihívás</dt>
-            <dd>A webshop megjelenített ára megegyezik azzal, amit vásárlóként végül fizetnél? Ebből szerettem volna fizetős szolgáltatást építeni.</dd>
-            <dt>Próba és tanulság</dt>
-            <dd>A bővítmény az ároldalon megjelenő és a ténylegesen fizetendő összeg közötti eltéréseket kereste. A saját próbáimban a legtöbb ár valósnak tűnt. A hibák, a probléma összetettsége és a sok versenytárs mellett kevés hozzáadott értéket láttam, ezért lezártam a projektet.</dd>
-          </dl>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="period">Október</span>
+            <span class="badge dropped">Félbehagyott</span>
+          </div>
+          <h3 class="title">IncognitoPrice</h3>
+          <div class="tags">
+            <span class="tag">Chrome extension</span>
+            <span class="tag">ár-összehasonlítás</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>A webshop megjelenített ára megegyezik azzal, amit vásárlóként végül fizetnél? Ebből szerettem volna fizetős szolgáltatást építeni.</span></div>
+          <div class="row"><strong>Próba és tanulság:</strong> <span>A bővítmény az ároldalon megjelenő és a ténylegesen fizetendő összeg közötti eltéréseket kereste. A saját próbáimban a legtöbb ár valósnak tűnt. A hibák, a probléma összetettsége és a sok versenytárs mellett kevés hozzáadott értéket láttam, ezért lezártam a projektet.</span></div>
         </article>
-      </li>
-      <li class="entry">
-        <time class="date" datetime="2026-10">Október</time>
-        <article class="project buggy">
-          <header><h3><svg class="project-icon" aria-hidden="true"><use href="#icon-steps"></use></svg>StepSnap</h3><span class="status">Működő, hibás</span></header>
-          <ul class="tags" aria-label="Címkék"><li>Chrome extension</li><li>oktatás</li><li>UI</li></ul>
-          <dl>
-            <dt>Kihívás</dt>
-            <dd>Valakinek meg akartam mutatni, hogyan regisztráljon egy weboldalon. Készítettem hozzá egy saját eszközt a lépések rögzítésére.</dd>
-            <dt>Megoldás</dt>
-            <dd>A kattintásokból képernyőképes útmutató épül. A lépéseket szerkesztheted, törölheted és átrendezheted, kitakarhatod az érzékeny részleteket, és visszavonhatod a változtatásokat.</dd>
-          </dl>
-          <a class="project-link" href="https://chromewebstore.google.com/detail/stepsnap-%E2%80%93-visual-trainin/kbimeenjgfbchpfncamogoppipanpofg" aria-label="StepSnap a Chrome Web Store-ban">Chrome Web Store</a>
-        </article>
-      </li>
-      <li class="entry">
-        <time class="date" datetime="2026-11">November</time>
-        <article class="project in-progress">
-          <header><h3><svg class="project-icon" aria-hidden="true"><use href="#icon-ticket"></use></svg>Launching Card</h3><span class="status">Folyamatban</span></header>
-          <ul class="tags" aria-label="Címkék"><li>webes eszköz</li><li>UX</li><li>kártyadizájn</li></ul>
-          <dl>
-            <dt>Kihívás</dt>
-            <dd>Egy koncertjegy-vásárlásnál feltűnt, mennyire más érzés várni az értékesítés napjára, a virtuális sorban állni, majd a megszerzett jeggyel hónapokig várni a koncertre.</dd>
-            <dt>Ötlet</dt>
-            <dd>Ingyenes, személyre szabható online kártyán dolgozom, amely eltesz valamit ebből az élményből. Azt a pillanatot keresem, amikor már jó visszagondolni arra is, mennyire vártuk.</dd>
-          </dl>
-        </article>
-      </li>
-      <li class="entry">
-        <time class="date" datetime="2026-11">November</time>
-        <article class="project active">
-          <header><h3><svg class="project-icon" aria-hidden="true"><use href="#icon-photo"></use></svg>Fotómentő</h3><span class="status">Működő, aktív</span></header>
-          <ul class="tags" aria-label="Címkék"><li>weboldal</li><li>fotórestaurálás</li></ul>
-          <dl>
-            <dt>Kihívás</dt>
-            <dd>Hogyan őrizzük meg a régi családi fényképeken látható emlékeket, ha a fotók sérültek vagy megfakultak?</dd>
-            <dt>Megoldás</dt>
-            <dd>Weboldalt készítettem a családi fotók helyreállításához. Az oldal bemutatja, hogyan készül a fotómentés.</dd>
-          </dl>
-          <a class="project-link" href="https://launchingcard.com/fotomento/" aria-label="A Fotómentő oldal megnyitása">Weboldal</a>
-        </article>
-      </li>
-      <li class="entry">
-        <time class="date" datetime="2026-12">December</time>
-        <article class="project active">
-          <header><h3><svg class="project-icon" aria-hidden="true"><use href="#icon-chair"></use></svg>FurniPick</h3><span class="status">Működő, aktív</span></header>
-          <ul class="tags" aria-label="Címkék"><li>Chrome extension</li><li>JavaScript</li><li>Codex</li></ul>
-          <dl>
-            <dt>Kihívás</dt>
-            <dd>Tervezőként sok bútort válogatok webshopokból. A képek és a linkek könnyen szétszóródnak, így később újra meg kell keresni, melyik darabot melyik helyiséghez néztem ki.</dd>
-            <dt>Megoldás</dt>
-            <dd>A bővítmény a fotókat és a terméklinkeket helyiségenként menti visszakereshető táblára. A válogatás Excelbe vagy PDF-be exportálható.</dd>
-            <dt>Fejlesztés</dt>
-            <dd>Itt már külön követtem a hibákat, az új ötleteket, az elvégzett feladatokat és a dizájndöntéseket. A rétegezett mappaszerkezet segít, hogy egy ötletből pontos fejlesztési feladat legyen, és a projekthez később is könnyű legyen visszatérni.</dd>
-          </dl>
-          <a class="project-link" href="https://chromewebstore.google.com/detail/furnipick-%E2%80%93-b%C3%BAtorgy%C5%B1jt%C3%A9s/cimanabemiaegnhgdbmkbpmoalmfddhn?hl=hu" aria-label="FurniPick a Chrome Web Store-ban">Chrome Web Store</a>
-        </article>
-      </li>
-      <li class="entry entry-undated">
-        <article class="project in-progress">
-          <header><h3><svg class="project-icon" aria-hidden="true"><use href="#icon-shop"></use></svg>SARAPOP</h3><span class="status">Folyamatban</span></header>
-          <ul class="tags" aria-label="Címkék"><li>webshop</li><li>e-kereskedelem</li><li>UI</li></ul>
-          <dl>
-            <dt>Kihívás</dt>
-            <dd>Saját webáruházat szeretnék készíteni a kislányomnak.</dd>
-            <dt>Megoldás</dt>
-            <dd>A SARAPOP klasszikus webshopnak készül.</dd>
-          </dl>
-        </article>
-      </li>
-    </ol>
-  </main>
-</body>
-</html>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="period">Október</span>
+            <span class="badge broken">Működő, hibás</span>
+          </div>
+          <h3 class="title">StepSnap</h3>
+          <div class="tags">
+            <span class="tag">Chrome extension</span>
+            <span class="tag">folyamat-dokumentáció</span>
+            <span class="tag">UI</span>
+          </div>
+          <div class="row"><strong>Kihívás:</strong> <span>Valakinek meg akartam mutatni, hogyan regisztráljon egy weboldalon
