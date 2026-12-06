@@ -81,7 +81,7 @@
     .row { margin: 8px 0; font-size: 0.95rem; }
     .row strong { color: var(--text); }
     .row span { color: var(--muted); }
-    .actions { margin-top: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .btn {
       display: inline-block; font-size: 0.88rem; color: var(--accent);
       text-decoration: none; padding: 6px 12px; border-radius: 7px;
@@ -129,7 +129,9 @@
           </div>
           <div class="row"><strong>Kihívás:</strong> <span>Hogyan adjak közös felületet az építőiparban és az ingatlanpiacon dolgozóknak?</span></div>
           <div class="row"><strong>Megoldás:</strong> <span>Egyszerű információs oldallal indultam a közösségépítéshez. Ahogy nőtt a felület, bekerült a belépés, a regisztráció és a kereső is.</span></div>
-          <div class="actions"><a class="btn" href="https://www.falmogott.hu" target="_blank" rel="noopener">Weboldal</a></div>
+          <div class="actions">
+            <a class="btn" href="https://www.falmogott.hu" target="_blank" rel="noopener">Weboldal</a>
+          </div>
         </article>
 
         <article class="card">
@@ -147,6 +149,9 @@
           </div>
           <div class="row"><strong>Kihívás:</strong> <span>A gyerekkorom játékainak hangulatából szerettem volna egy egyszerű, végigjátszható koncepciót építeni.</span></div>
           <div class="row"><strong>Megoldás:</strong> <span>A felbukkanó csillagokra kattintva csillagképeket rajzolhatsz ki. Ez volt az első próbám arra, hogy egy játékötletből működő játék legyen.</span></div>
+          <div class="actions">
+            <a class="btn" href="#star-pause">Link később pótolható</a>
+          </div>
         </article>
 
         <article class="card">
@@ -180,6 +185,9 @@
           </div>
           <div class="row"><strong>Kihívás:</strong> <span>Valakinek meg akartam mutatni, hogyan regisztráljon egy weboldalon. Készítettem hozzá egy saját eszközt a lépések rögzítésére.</span></div>
           <div class="row"><strong>Megoldás:</strong> <span>A kattintásokból képernyőképes útmutató épül. A lépéseket szerkesztheted, törölheted és átrendezheted, kitakarhatod az érzékeny részleteket, és visszavonhatod a változtatásokat.</span></div>
+          <div class="actions">
+            <a class="btn" href="#stepsnap">Chrome Web Store link helye</a>
+          </div>
         </article>
 
         <article class="card">
@@ -197,6 +205,9 @@
           </div>
           <div class="row"><strong>Kihívás:</strong> <span>Egy koncertjegy-vásárlásnál feltűnt, mennyire más érzés várni az értékesítés napjára, a virtuális sorban állni, majd a megszerzett jeggyel hónapokig várni a koncertre.</span></div>
           <div class="row"><strong>Ötlet:</strong> <span>Ingyenes, személyre szabható online kártyán dolgozom, amely eltesz valamit ebből az élményből. Azt a pillanatot keresem, amikor már jó visszagondolni arra is, mennyire vártuk.</span></div>
+          <div class="actions">
+            <a class="btn" href="https://www.launchingcard.com" target="_blank" rel="noopener">launchingcard.com</a>
+          </div>
         </article>
 
         <article class="card">
@@ -213,6 +224,9 @@
           </div>
           <div class="row"><strong>Kihívás:</strong> <span>Hogyan őrizzük meg a régi családi fényképeken látható emlékeket, ha a fotók sérültek vagy megfakultak?</span></div>
           <div class="row"><strong>Megoldás:</strong> <span>Weboldalt készítettem a családi fotók helyreállításához. Az oldal bemutatja, hogyan készül a fotómentés.</span></div>
+          <div class="actions">
+            <a class="btn" href="#fotomento">Weboldal link helye</a>
+          </div>
         </article>
 
         <article class="card flagship">
@@ -232,6 +246,9 @@
           <div class="row"><strong>Kihívás:</strong> <span>Tervezőként sok bútort válogatok webshopokból. A képek és a linkek könnyen szétszóródnak, így később újra meg kell keresni, melyik darabot melyik helyiséghez néztem ki.</span></div>
           <div class="row"><strong>Megoldás:</strong> <span>A bővítmény a fotókat és a terméklinkeket helyiségenként menti visszakereshető táblára. A válogatás Excelbe vagy PDF-be exportálható.</span></div>
           <div class="row"><strong>Fejlesztés:</strong> <span>Itt már külön követtem a hibákat, az új ötleteket, az elvégzett feladatokat és a dizájndöntéseket. A rétegezett mappaszerkezet segít, hogy egy ötletből pontos fejlesztési feladat legyen, és a projekthez később is könnyű legyen visszatérni.</span></div>
+          <div class="actions">
+            <a class="btn" href="#furnipick">Chrome Web Store link helye</a>
+          </div>
         </article>
 
         <article class="card">
@@ -265,7 +282,10 @@
             <span class="tag">valós idejű UI</span>
           </div>
           <div class="row"><strong>Kihívás:</strong> <span>Szakmai találkozókon (építészek, kivitelezők, fejlesztők között) hogyan indítható be gyorsan a valódi beszélgetés nyomtatott kártyák és mesterkélt játékmesterkedés nélkül?</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>Mobilról azonnal megnyitható, közös szobás kártyahúzó felület (<code>launchingcard.com/spakli</code>), amely egyszerű témákkal indít beszélgetést. Első élő próba: december 12.</span></div>
+          <div class="row"><strong>Megoldás:</strong> <span>Mobilról azonnal megnyitható, közös szobás kártyahúzó felület, amely egyszerű témákkal indít beszélgetést. Első élő próba: december 12.</span></div>
+          <div class="actions">
+            <a class="btn" href="https://www.launchingcard.com/spakli" target="_blank" rel="noopener">launchingcard.com/spakli</a>
+          </div>
         </article>
 
         <article class="card">
