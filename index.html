@@ -3,342 +3,463 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Renazzard – Célzott digitális eszközök és niche megoldások</title>
+  <title>Renazzard – Konkrét tool-ok & niche megoldások</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --surface-2: #1e222b;
-      --text: #eef1f6;
-      --muted: #9aa3b2;
-      --line: #282e3a;
-      --accent: #6ea8fe;
-      --ok: #38b27b;
-      --warn: #e5a93c;
-      --bad: #e05d5d;
+      --bg: #F6F4F0;
+      --surface: #FFFFFF;
+      --text-main: #22252A;
+      --text-muted: #5C626D;
+      --border: #E2DDD5;
+      --accent: #C86D51;      /* Terracotta */
+      --accent-soft: #F7EAE6;
+      --live-bg: #E6F2EC;
+      --live-text: #1E6B47;
+      --mvp-bg: #EEF1F6;
+      --mvp-text: #3B4C6B;
+      --wip-bg: #FDF3E3;
+      --wip-text: #9A5B13;
+      --radius: 12px;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      padding: 0;
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
     header {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .brand { font-weight: 700; letter-spacing: 0.02em; text-decoration: none; color: var(--text); }
-    .contacts { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
-    .contacts a { color: var(--muted); text-decoration: none; }
-    .contacts a:hover { color: var(--text); }
 
-    .hero { padding: 36px 0 28px; border-bottom: 1px solid var(--line); }
-    .hero h1 { margin: 0 0 10px; font-size: 2.1rem; }
-    .hero p { margin: 8px 0 0; color: var(--muted); max-width: 68ch; }
+    .eyebrow {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
 
-    h2 { margin: 36px 0 16px; font-size: 1.25rem; }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
 
-    .timeline { display: grid; gap: 18px; }
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 660px;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Grids */
+    .grid-live {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    /* 2-2 Kétoszlopos elrendezés a folyamatban lévő projektekhez */
+    .grid-wip-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-wip-2x2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards */
     .card {
-      --card-color: #3a4254;
-      --card-tint: rgba(110, 168, 254, 0.04);
-      position: relative;
-      background: linear-gradient(180deg, var(--card-tint), var(--surface) 46%);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--card-color);
-      border-radius: 10px;
-      padding: 20px 22px;
-    }
-    .card.thick-frame {
-      border-width: 2px;
-      border-left-width: 6px;
-      border-color: color-mix(in srgb, var(--card-color) 55%, var(--line));
-    }
-    .card.flagship {
-      --card-color: #6ea8fe;
-      --card-tint: rgba(110, 168, 254, 0.09);
-      border-width: 2px;
-      border-left-width: 6px;
-      border-color: rgba(110, 168, 254, 0.65);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    /* Egyedi projektszínek */
-    .card.p-falmogott { --card-color: #d97742; --card-tint: rgba(217, 119, 66, 0.06); }
-    .card.p-starpause  { --card-color: #5c7cfa; --card-tint: rgba(92, 124, 250, 0.06); }
-    .card.p-incognito  { --card-color: #6c7585; --card-tint: rgba(108, 117, 133, 0.03); opacity: 0.92; }
-    .card.p-stepsnap   { --card-color: #20b2aa; --card-tint: rgba(32, 178, 170, 0.06); }
-    .card.p-launching  { --card-color: #e09f3e; --card-tint: rgba(224, 159, 62, 0.06); }
-    .card.p-fotomento  { --card-color: #b08968; --card-tint: rgba(176, 137, 104, 0.06); }
-    .card.p-furnipick  { --card-color: #6ea8fe; --card-tint: rgba(110, 168, 254, 0.09); }
-    .card.p-sasapop    { --card-color: #e879a9; --card-tint: rgba(232, 121, 169, 0.06); }
-    .card.p-spakli     { --card-color: #63b37b; --card-tint: rgba(99, 179, 123, 0.06); }
-    .card.p-take1      { --card-color: #9b72cf; --card-tint: rgba(155, 114, 207, 0.06); }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #C9C1B4;
+      box-shadow: 0 8px 24px rgba(34, 37, 42, 0.05);
+    }
 
     .card-top {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: center; gap: 10px; margin-bottom: 8px;
+      margin-bottom: 18px;
     }
-    .period { color: var(--muted); font-size: 0.88rem; }
-    .title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .title { margin: 0; font-size: 1.15rem; color: var(--text); }
-    .card:not(.p-incognito) .title {
-      color: color-mix(in srgb, var(--card-color) 38%, var(--text));
-    }
-    .flagship-pill {
-      font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--accent); border: 1px solid rgba(110, 168, 254, 0.45);
-      background: rgba(110, 168, 254, 0.12); padding: 2px 8px; border-radius: 999px;
-    }
-    .badge {
-      font-size: 0.78rem; padding: 3px 9px; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--surface-2);
-    }
-    .badge.active { color: var(--ok); border-color: rgba(56, 178, 123, 0.35); }
-    .badge.wip { color: var(--warn); border-color: rgba(229, 169, 60, 0.35); }
-    .badge.broken { color: var(--bad); border-color: rgba(224, 93, 93, 0.35); }
-    .badge.dropped { color: var(--muted); }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
-    .tag {
-      font-size: 0.78rem; color: var(--muted);
-      background: var(--surface-2); padding: 2px 8px; border-radius: 6px;
-      border-bottom: 2px solid color-mix(in srgb, var(--card-color) 45%, transparent);
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .row { margin: 8px 0; font-size: 0.95rem; }
-    .row strong { color: var(--text); }
-    .row span { color: var(--muted); }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .btn {
-      display: inline-block; font-size: 0.88rem;
-      color: color-mix(in srgb, var(--card-color) 65%, #ffffff);
-      text-decoration: none; padding: 6px 12px; border-radius: 7px;
-      border: 1px solid color-mix(in srgb, var(--card-color) 45%, transparent);
-      background: color-mix(in srgb, var(--card-color) 12%, transparent);
+
+    .category {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
-    .btn:hover {
-      background: color-mix(in srgb, var(--card-color) 22%, transparent);
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-live {
+      background: var(--live-bg);
+      color: var(--live-text);
+    }
+
+    .badge-mvp {
+      background: var(--mvp-bg);
+      color: var(--mvp-text);
+    }
+
+    .badge-wip {
+      background: var(--wip-bg);
+      color: var(--wip-text);
+    }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .card-footer {
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .wip-status {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-style: italic;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    footer a:hover {
+      border-color: var(--accent);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="container">
     <header>
-      <a class="brand" href="./">>_ Renazzard</a>
-      <nav class="contacts">
-        <a href="tel:+36709422058">+36 70 942 20 58</a>
-        <a href="mailto:tajthydesign@gmail.com">tajthydesign@gmail.com</a>
-        <a href="https://github.com/tajthydesign-svg" target="_blank" rel="noopener">GitHub</a>
-      </nav>
+      <span class="eyebrow">Renazzard Lab</span>
+      <h1>Konkrét tool-ok, niche megoldások</h1>
+      <p class="subtitle">
+        Regisztrációmentes, felesleges köröktől megtisztított digitális eszközök, böngészőbővítmények és kísérleti projektek hétköznapi és szakmai problémákra.
+      </p>
     </header>
 
-    <section class="hero">
-      <h1>Renazzard</h1>
-      <p><strong>Célzott digitális eszközök és niche megoldások valós munkafolyamatokra.</strong></p>
-      <p>
-        Tajthy Renátó vagyok, belsőépítész. A munkámban és a hétköznapokban felmerülő konkrét
-        problémákra fejlesztek fókuszált webes eszközöket és bővítményeket, felesleges bonyolítás nélkül.
-      </p>
-    </section>
+    <!-- 1. ELÉRHETŐ PROJEKTEK -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Elérhető projektek</h2>
+        <span class="section-note">Publikált és használható eszközök</span>
+      </div>
 
-    <main>
-      <h2>Projektidővonal</h2>
-
-      <div class="timeline">
-        <article class="card thick-frame p-falmogott">
+      <div class="grid-live">
+        <!-- SASAPOP -->
+        <article class="card">
           <div class="card-top">
-            <span class="period">2026. június</span>
-            <span class="badge active">Működő, aktív</span>
+            <div class="card-meta">
+              <span class="category">Webshop & Creator</span>
+              <span class="badge badge-live">Elérhető</span>
+            </div>
+            <h3>SASAPOP</h3>
+            <p>
+              K-pop és kawaii kitűző webshop interaktív egyedi kitűzőtervezővel. Saját grafikákból vagy rajongói ötletekből pillanatok alatt rendelhető fizikai kitűzők.
+            </p>
           </div>
-          <div class="title-group">
-            <h3 class="title">Fal Mögött</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">weboldal</span>
-            <span class="tag">közösség</span>
-            <span class="tag">UX</span>
-          </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Hogyan adjak közös felületet az építőiparban és az ingatlanpiacon dolgozóknak?</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>Egyszerű információs oldallal indultam a közösségépítéshez. Ahogy nőtt a felület, bekerült a belépés, a regisztráció és a kereső is.</span></div>
-          <div class="actions">
-            <a class="btn" href="https://www.falmogott.hu" target="_blank" rel="noopener">Weboldal</a>
+          <div class="card-footer">
+            <a href="https://www.sasapop.hu" target="_blank" rel="noopener noreferrer" class="card-link">
+              www.sasapop.hu <span>↗</span>
+            </a>
           </div>
         </article>
 
-        <article class="card thick-frame p-starpause">
+        <!-- FurniPick -->
+        <article class="card">
           <div class="card-top">
-            <span class="period">Szeptember</span>
-            <span class="badge active">Működő, aktív</span>
+            <div class="card-meta">
+              <span class="category">Chrome Bővítmény</span>
+              <span class="badge badge-live">Elérhető</span>
+            </div>
+            <h3>FurniPick</h3>
+            <p>
+              Belsőépítészeti és lakberendezési gyűjtőeszköz: bútorok, árak és méretek mentése webshopokból egy kattintással, PDF, ZIP és XLS exporttal.
+            </p>
           </div>
-          <div class="title-group">
-            <h3 class="title">Star Pause</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">játék</span>
-            <span class="tag">interakció</span>
-            <span class="tag">játékdizájn</span>
-          </div>
-          <div class="row"><strong>Kihívás:</strong> <span>A gyerekkorom játékainak hangulatából szerettem volna egy egyszerű, végigjátszható koncepciót építeni.</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>A felbukkanó csillagokra kattintva csillagképeket rajzolhatsz ki. Ez volt az első próbám arra, hogy egy játékötletből működő játék legyen.</span></div>
-          <div class="actions">
-            <a class="btn" href="https://star-pause.tajthydesign.workers.dev/" target="_blank" rel="noopener">Megnyitás</a>
+          <div class="card-footer">
+            <span class="wip-status">Chrome Web Store</span>
           </div>
         </article>
 
-        <article class="card p-incognito">
+        <!-- REN Check -->
+        <article class="card">
           <div class="card-top">
-            <span class="period">Október</span>
-            <span class="badge dropped">Félbehagyott</span>
+            <div class="card-meta">
+              <span class="category">Webalkalmazás</span>
+              <span class="badge badge-live">Elérhető</span>
+            </div>
+            <h3>REN Check</h3>
+            <p>
+              Felújítandó lakások műszaki, jogi és pénzügyi kockázatelemző rendszere 1000 pontos értékelési mátrixszal, azonnali eredménnyel.
+            </p>
           </div>
-          <div class="title-group">
-            <h3 class="title">IncognitoPrice</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">Chrome extension</span>
-            <span class="tag">ár-összehasonlítás</span>
-          </div>
-          <div class="row"><strong>Kihívás:</strong> <span>A webshop megjelenített ára megegyezik azzal, amit vásárlóként végül fizetnél? Ebből szerettem volna fizetős szolgáltatást építeni.</span></div>
-          <div class="row"><strong>Próba és tanulság:</strong> <span>A bővítmény az ároldalon megjelenő és a ténylegesen fizetendő összeg közötti eltéréseket kereste. A saját próbáimban a legtöbb ár valósnak tűnt. A hibák, a probléma összetettsége és a sok versenytárs mellett kevés hozzáadott értéket láttam, ezért lezártam a projektet.</span></div>
-        </article>
-
-        <article class="card thick-frame p-stepsnap">
-          <div class="card-top">
-            <span class="period">Október</span>
-            <span class="badge active">Működő MVP</span>
-          </div>
-          <div class="title-group">
-            <h3 class="title">StepSnap</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">Chrome extension</span>
-            <span class="tag">oktatás</span>
-            <span class="tag">UI</span>
-          </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Valakinek meg akartam mutatni, hogyan regisztráljon egy weboldalon. Készítettem hozzá egy saját eszközt a lépések rögzítésére.</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>A kattintásokból képernyőképes útmutató épül. A lépéseket szerkesztheted, törölheted és átrendezheted, kitakarhatod az érzékeny részleteket, és visszavonhatod a változtatásokat.</span></div>
-          <div class="actions">
-            <a class="btn" href="https://chromewebstore.google.com/detail/kbimeenjgfbchpfncamogoppipanpofg?utm_source=item-share-cb" target="_blank" rel="noopener">Chrome Web Store</a>
+          <div class="card-footer">
+            <a href="https://www.rencheck.hu" target="_blank" rel="noopener noreferrer" class="card-link">
+              www.rencheck.hu <span>↗</span>
+            </a>
           </div>
         </article>
 
-        <article class="card thick-frame p-launching">
+        <!-- StepSnap -->
+        <article class="card">
           <div class="card-top">
-            <span class="period">November</span>
-            <span class="badge wip">Folyamatban</span>
+            <div class="card-meta">
+              <span class="category">Chrome Bővítmény</span>
+              <span class="badge badge-mvp">Működő MVP</span>
+            </div>
+            <h3>StepSnap</h3>
+            <p>
+              Böngészős kattintások automatikus rögzítése számozott képernyőképekkel, amelyekből egy kattintással letölthető PDF útmutató készül.
+            </p>
           </div>
-          <div class="title-group">
-            <h3 class="title">Launching Card</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">webes eszköz</span>
-            <span class="tag">UX</span>
-            <span class="tag">kártyadizájn</span>
-          </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Egy koncertjegy-vásárlásnál feltűnt, mennyire más érzés várni az értékesítés napjára, a virtuális sorban állni, majd a megszerzett jeggyel hónapokig várni a koncertre.</span></div>
-          <div class="row"><strong>Ötlet:</strong> <span>Ingyenes, személyre szabható online kártyán dolgozom, amely eltesz valamit ebből az élményből. Azt a pillanatot keresem, amikor már jó visszagondolni arra is, mennyire vártuk.</span></div>
-          <div class="actions">
-            <a class="btn" href="https://www.launchingcard.com" target="_blank" rel="noopener">launchingcard.com</a>
+          <div class="card-footer">
+            <span class="wip-status">Chrome Web Store</span>
           </div>
         </article>
 
-        <article class="card thick-frame p-fotomento">
+        <!-- Incognito Price -->
+        <article class="card">
           <div class="card-top">
-            <span class="period">November</span>
-            <span class="badge active">Működő, aktív</span>
+            <div class="card-meta">
+              <span class="category">Chrome Bővítmény</span>
+              <span class="badge badge-live">Elérhető</span>
+            </div>
+            <h3>Incognito Price</h3>
+            <p>
+              Adatgyűjtés-mentes ár-összehasonlító segéd, amely tiszta böngészői környezetben ellenőrzi az online árazási eltéréseket.
+            </p>
           </div>
-          <div class="title-group">
-            <h3 class="title">Fotómentő</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">weboldal</span>
-            <span class="tag">fotórestaurálás</span>
-          </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Hogyan őrizzük meg a régi családi fényképeken látható emlékeket, ha a fotók sérültek vagy megfakultak?</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>Weboldalt készítettem a családi fotók helyreállításához. Az oldal bemutatja, hogyan készül a fotómentés.</span></div>
-          <div class="actions">
-            <a class="btn" href="https://launchingcard.com/fotomento/" target="_blank" rel="noopener">Weboldal</a>
+          <div class="card-footer">
+            <span class="wip-status">Zero-data tool</span>
           </div>
         </article>
 
-        <article class="card flagship p-furnipick">
+        <!-- Ghost Jabber Radar -->
+        <article class="card">
           <div class="card-top">
-            <span class="period">December</span>
-            <span class="badge active">Működő, aktív</span>
+            <div class="card-meta">
+              <span class="category">Chrome Bővítmény</span>
+              <span class="badge badge-live">Elérhető</span>
+            </div>
+            <h3>Ghost Jabber Radar</h3>
+            <p>
+              Könnyűsúlyú böngészőeszköz az online zaj és az inaktív vagy megtévesztő hirdetési minták gyors kiszűrésére.
+            </p>
           </div>
-          <div class="title-group">
-            <h3 class="title">FurniPick</h3>
-            <span class="flagship-pill">Zászlóshajó</span>
+          <div class="card-footer">
+            <span class="wip-status">Zero-data tool</span>
           </div>
-          <div class="tags">
-            <span class="tag">Chrome extension</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Codex</span>
-          </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Tervezőként sok bútort válogatok webshopokból. A képek és a linkek könnyen szétszóródnak, így később újra meg kell keresni, melyik darabot melyik helyiséghez néztem ki.</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>A bővítmény a fotókat és a terméklinkeket helyiségenként menti visszakereshető táblára. A válogatás Excelbe vagy PDF-be exportálható.</span></div>
-          <div class="row"><strong>Fejlesztés:</strong> <span>Itt már külön követtem a hibákat, az új ötleteket, az elvégzett feladatokat és a dizájndöntéseket. A rétegezett mappaszerkezet segít, hogy egy ötletből pontos fejlesztési feladat legyen, és a projekthez később is könnyű legyen visszatérni.</span></div>
-          <div class="actions">
-            <a class="btn" href="https://chromewebstore.google.com/detail/cimanabemiaegnhgdbmkbpmoalmfddhn?utm_source=item-share-cb" target="_blank" rel="noopener">Chrome Web Store</a>
-          </div>
-        </article>
-
-        <article class="card thick-frame p-sasapop">
-          <div class="card-top">
-            <span class="period">Folyamatban</span>
-            <span class="badge wip">Folyamatban</span>
-          </div>
-          <div class="title-group">
-            <h3 class="title">SASAPOP</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">webshop</span>
-            <span class="tag">kawaii / K-pop</span>
-            <span class="tag">UI</span>
-          </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Saját webáruházat szeretnék készíteni a kislányomnak.</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>A SASAPOP egyedi kitűzőkre és kawaii / K-pop hangulatú darabokra épülő webáruháznak készül.</span></div>
-        </article>
-
-        <article class="card thick-frame p-spakli">
-          <div class="card-top">
-            <span class="period">December</span>
-            <span class="badge wip">Folyamatban</span>
-          </div>
-          <div class="title-group">
-            <h3 class="title">sPakli</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">webes eszköz</span>
-            <span class="tag">szakmai beszélgetésindító</span>
-            <span class="tag">valós idejű UI</span>
-          </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Szakmai találkozókon (építészek, kivitelezők, fejlesztők között) hogyan indítható be gyorsan a valódi beszélgetés nyomtatott kártyák és mesterkélt játékmesterkedés nélkül?</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>Mobilról azonnal megnyitható, közös szobás kártyahúzó felület, amely egyszerű témákkal indít beszélgetést. Első élő próba: december 12.</span></div>
-          <div class="actions">
-            <a class="btn" href="https://www.launchingcard.com/spakli" target="_blank" rel="noopener">launchingcard.com/spakli</a>
-          </div>
-        </article>
-
-        <article class="card thick-frame p-take1">
-          <div class="card-top">
-            <span class="period">December</span>
-            <span class="badge wip">Folyamatban</span>
-          </div>
-          <div class="title-group">
-            <h3 class="title">TAKE1 (TAKEONE)</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">webalkalmazás</span>
-            <span class="tag">zenei munkafolyamat</span>
-            <span class="tag">MVP</span>
-          </div>
-          <div class="row"><strong>Kihívás:</strong> <span>Félkész dalötletek és próbafelvételek szétesnek a Messenger-chatek és Drive-mappák között, így elvész a verziók sorrendje és a kontextus.</span></div>
-          <div class="row"><strong>Megoldás:</strong> <span>Zárt, időrendi dal-szál (<code>#1</code>, <code>#2</code>, <code>#3</code>...), amely egyetlen tiszta idővonalon tartja a hangfelvételeket és a rövid alkotói jegyzeteket felesleges keverőpult-funkciók nélkül.</span></div>
         </article>
       </div>
-    </main>
+    </section>
+
+    <!-- 2. FOLYAMATBAN LÉVŐ PROJEKTEK (2-2 NÉGYES, KÉTOSZLOPOS ELRENDEZÉS) -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Folyamatban lévő projektek</h2>
+        <span class="section-note">Aktív fejlesztés és tesztelés alatt (2×2)</span>
+      </div>
+
+      <div class="grid-wip-2x2">
+        <!-- 1. TAKE1 -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Zenei Tool</span>
+              <span class="badge badge-wip">Folyamatban</span>
+            </div>
+            <h3>TAKE1</h3>
+            <p>
+              Minimalista, regisztrációmentes mobil és webes eszköz zenészeknek: zenei ötletek és demók gyors rögzítésére, megosztására és közös szavazására.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">MVP tesztelés</span>
+          </div>
+        </article>
+
+        <!-- 2. sPakli -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Szakmai Kártyajáték</span>
+              <span class="badge badge-wip">Folyamatban</span>
+            </div>
+            <h3>sPakli</h3>
+            <p>
+              Építőipari és tervezői beszélgetésindító kártyajáték a <em>Fal Mögött</em> közösséghez – tabuk nélküli párbeszéd kivitelezők, tervezők és megrendelők között.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Tartalomfejlesztés</span>
+          </div>
+        </article>
+
+        <!-- 3. Eiffel3D -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Turizmus & Közösségi Képalkotás</span>
+              <span class="badge badge-wip">Folyamatban</span>
+            </div>
+            <h3>Eiffel3D</h3>
+            <p>
+              Közös pixelgyűjtő applikáció a turizmusban: egy-egy nevezetes épület közös, élő képét és térbeli látványát állítja össze a helyszínen járó turisták fotóiból.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Koncepció & prototípus</span>
+          </div>
+        </article>
+
+        <!-- 4. Eelsrewind -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Mobil Videó Tool</span>
+              <span class="badge badge-wip">Folyamatban</span>
+            </div>
+            <h3>Eelsrewind</h3>
+            <p>
+              Valós videó-visszatekerő képkockáról képkockára: telefonon tekerhető vissza vele az „idő”, így az aktuális short vagy videó másodpercről másodpercre oda-vissza léptethető.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Prototípus fejlesztés</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Renazzard – Tajthy Renátó</span>
+      <span>
+        Kapcsolódó projektek: <a href="https://www.falmogott.hu" target="_blank" rel="noopener noreferrer">Fal Mögött</a> · <a href="https://renatotajthy.com" target="_blank" rel="noopener noreferrer">renatotajthy.com</a>
+      </span>
+    </footer>
   </div>
 </body>
 </html>
