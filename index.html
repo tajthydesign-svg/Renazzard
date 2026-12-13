@@ -15,6 +15,7 @@
       --text-muted: #5C626D;
       --border: #E2DDD5;
       --accent: #C86D51;
+      --accent-soft: #FBF4F1;
       --live-bg: #E6F2EC;
       --live-text: #1E6B47;
       --mvp-bg: #EEF1F6;
@@ -136,6 +137,29 @@
       box-shadow: 0 8px 24px rgba(34, 37, 42, 0.05);
     }
 
+    /* Kiemelt zászlóshajó kártya */
+    .card-flagship {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
+      border: 2px solid var(--accent);
+      padding: 30px;
+      box-shadow: 0 10px 28px rgba(200, 109, 81, 0.08);
+    }
+
+    .card-flagship:hover {
+      border-color: var(--accent);
+      box-shadow: 0 14px 32px rgba(200, 109, 81, 0.14);
+    }
+
+    .card-flagship h3 {
+      font-size: 1.5rem;
+    }
+
+    .card-flagship p {
+      font-size: 1rem;
+      max-width: 720px;
+    }
+
     .card-top {
       margin-bottom: 18px;
     }
@@ -146,6 +170,13 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .category {
@@ -162,6 +193,11 @@
       padding: 3px 9px;
       border-radius: 999px;
       letter-spacing: 0.02em;
+    }
+
+    .badge-flagship {
+      background: var(--accent);
+      color: #FFFFFF;
     }
 
     .badge-live {
@@ -214,10 +250,28 @@
       text-decoration: underline;
     }
 
+    .card-flagship .card-link {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .card-flagship .card-link:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
     .wip-status {
       color: var(--text-muted);
       font-size: 0.82rem;
       font-style: italic;
+    }
+
+    .wip-extra {
+      margin-top: 22px;
     }
 
     footer {
@@ -261,6 +315,29 @@
       </div>
 
       <div class="grid-live">
+        <!-- KIEMELT ZÁSZLÓSHAJÓ: FurniPick -->
+        <article class="card card-flagship">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Chrome Bővítmény · Belsőépítészet & Lakberendezés</span>
+              <div class="badge-group">
+                <span class="badge badge-flagship">★ Zászlóshajó</span>
+                <span class="badge badge-live">Elérhető</span>
+              </div>
+            </div>
+            <h3>FurniPick</h3>
+            <p>
+              Belsőépítészeti és lakberendezési gyűjtőeszköz: bútorok, árak, képek és méretek mentése webshopokból egy kattintással, rendezett táblákba és azonnali PDF, ZIP vagy XLS exporttal.
+            </p>
+          </div>
+          <div class="card-footer">
+            <a href="https://chromewebstore.google.com/detail/cimanabemiaegnhgdbmkbpmoalmfddhn?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="card-link">
+              Megnyitás a Chrome Web Store-ban <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- SASAPOP -->
         <article class="card">
           <div class="card-top">
             <div class="card-meta">
@@ -279,6 +356,7 @@
           </div>
         </article>
 
+        <!-- Fotómentő -->
         <article class="card">
           <div class="card-top">
             <div class="card-meta">
@@ -287,30 +365,15 @@
             </div>
             <h3>Fotómentő</h3>
             <p>
-              Fotómentő eszköz (pontos leírást frissíthetjük a te megfogalmazásodra).
+              Képek és fotók gyors mentésére, rendszerezésére szolgáló segédeszköz.
             </p>
           </div>
           <div class="card-footer">
-            <span class="wip-status">Aktív</span>
+            <span class="wip-status">Elérhető</span>
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Chrome Bővítmény</span>
-              <span class="badge badge-live">Elérhető</span>
-            </div>
-            <h3>FurniPick</h3>
-            <p>
-              Bútorok, árak és méretek gyűjtése webshopokból exportálható listákba.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Chrome Web Store</span>
-          </div>
-        </article>
-
+        <!-- StepSnap -->
         <article class="card">
           <div class="card-top">
             <div class="card-meta">
@@ -319,37 +382,23 @@
             </div>
             <h3>StepSnap</h3>
             <p>
-              Böngészős kattintások rögzítése számozott képernyőképekkel és PDF exporttal.
+              Böngészős kattintások automatikus rögzítése számozott képernyőképekkel és egy kattintásos PDF útmutató exporttal.
             </p>
           </div>
           <div class="card-footer">
-            <span class="wip-status">Chrome Web Store</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Chrome Bővítmény</span>
-              <span class="badge badge-live">Elérhető</span>
-            </div>
-            <h3>Incognito Price</h3>
-            <p>
-              Online árak ellenőrzése tiszta böngészői környezetben.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Bővítmény</span>
+            <a href="https://chromewebstore.google.com/detail/kbimeenjgfbchpfncamogoppipanpofg?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="card-link">
+              Chrome Web Store <span>↗</span>
+            </a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- FOLYAMATBAN LÉVŐ PROJEKTEK (2-2) -->
+    <!-- FOLYAMATBAN LÉVŐ PROJEKTEK (2-2 + IncognitoPrice) -->
     <section class="section">
       <div class="section-header">
         <h2 class="section-title">Folyamatban lévő projektek</h2>
-        <span class="section-note">2×2 elrendezés</span>
+        <span class="section-note">Fejlesztés alatt</span>
       </div>
 
       <div class="grid-wip-2x2">
@@ -357,7 +406,7 @@
           <div class="card-top">
             <div class="card-meta">
               <span class="category">Zenei Tool</span>
-              <span class="badge badge-wip">Folyamatban</span>
+              <span class="badge badge-wip">Fejlesztés alatt</span>
             </div>
             <h3>TAKE1</h3>
             <p>
@@ -373,7 +422,7 @@
           <div class="card-top">
             <div class="card-meta">
               <span class="category">Kártyajáték</span>
-              <span class="badge badge-wip">Folyamatban</span>
+              <span class="badge badge-wip">Fejlesztés alatt</span>
             </div>
             <h3>sPakli</h3>
             <p>
@@ -389,7 +438,7 @@
           <div class="card-top">
             <div class="card-meta">
               <span class="category">Turizmus</span>
-              <span class="badge badge-wip">Folyamatban</span>
+              <span class="badge badge-wip">Fejlesztés alatt</span>
             </div>
             <h3>Eiffel3D</h3>
             <p>
@@ -405,11 +454,29 @@
           <div class="card-top">
             <div class="card-meta">
               <span class="category">Videó Tool</span>
-              <span class="badge badge-wip">Folyamatban</span>
+              <span class="badge badge-wip">Fejlesztés alatt</span>
             </div>
             <h3>Eelsrewind</h3>
             <p>
               Valós videó-visszatekerő képkockáról képkockára mobilra, amellyel az aktuális short vagy videó másodpercről másodpercre oda-vissza tekerhető.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Fejlesztés alatt</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="wip-extra">
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Chrome Bővítmény</span>
+              <span class="badge badge-wip">Fejlesztés alatt</span>
+            </div>
+            <h3>IncognitoPrice</h3>
+            <p>
+              Online árak ellenőrzése és összehasonlítása tiszta böngészői környezetben.
             </p>
           </div>
           <div class="card-footer">
