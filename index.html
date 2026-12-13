@@ -20,6 +20,8 @@
       --live-text: #1E6B47;
       --mvp-bg: #EEF1F6;
       --mvp-text: #3B4C6B;
+      --inactive-bg: #EFECE6;
+      --inactive-text: #6B655B;
       --wip-bg: #FDF3E3;
       --wip-text: #9A5B13;
       --radius: 12px;
@@ -137,7 +139,6 @@
       box-shadow: 0 8px 24px rgba(34, 37, 42, 0.05);
     }
 
-    /* Kiemelt zászlóshajó kártya */
     .card-flagship {
       grid-column: 1 / -1;
       background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
@@ -210,6 +211,11 @@
       color: var(--mvp-text);
     }
 
+    .badge-inactive {
+      background: var(--inactive-bg);
+      color: var(--inactive-text);
+    }
+
     .badge-wip {
       background: var(--wip-bg);
       color: var(--wip-text);
@@ -272,6 +278,15 @@
 
     .wip-extra {
       margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .wip-extra {
+        grid-template-columns: 1fr;
+      }
     }
 
     footer {
@@ -361,7 +376,7 @@
           <div class="card-top">
             <div class="card-meta">
               <span class="category">Tool</span>
-              <span class="badge badge-live">Elérhető</span>
+              <span class="badge badge-inactive">Jelenleg inaktív</span>
             </div>
             <h3>Fotómentő</h3>
             <p>
@@ -369,7 +384,7 @@
             </p>
           </div>
           <div class="card-footer">
-            <span class="wip-status">Elérhető</span>
+            <span class="wip-status">Jelenleg inaktív</span>
           </div>
         </article>
 
@@ -378,7 +393,7 @@
           <div class="card-top">
             <div class="card-meta">
               <span class="category">Chrome Bővítmény</span>
-              <span class="badge badge-mvp">Működő MVP</span>
+              <span class="badge badge-mvp">Teszt Projekt</span>
             </div>
             <h3>StepSnap</h3>
             <p>
@@ -394,7 +409,7 @@
       </div>
     </section>
 
-    <!-- FOLYAMATBAN LÉVŐ PROJEKTEK (2-2 + IncognitoPrice) -->
+    <!-- FOLYAMATBAN LÉVŐ PROJEKTEK (2-2 + IncognitoPrice & AnetteMusic) -->
     <section class="section">
       <div class="section-header">
         <h2 class="section-title">Folyamatban lévő projektek</h2>
@@ -477,6 +492,22 @@
             <h3>IncognitoPrice</h3>
             <p>
               Online árak ellenőrzése és összehasonlítása tiszta böngészői környezetben.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Fejlesztés alatt</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">AI Zene & Klip</span>
+              <span class="badge badge-wip">Fejlesztés alatt</span>
+            </div>
+            <h3>AnetteMusic</h3>
+            <p>
+              AI-kísérletek zenére és klipkészítésre.
             </p>
           </div>
           <div class="card-footer">
