@@ -3,226 +3,517 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Virtuális Dühöngő – Renazzard</title>
+  <title>Renazzard – Projektek</title>
   <style>
+    :root {
+      --bg: #f4f1ec;
+      --surface: #ffffff;
+      --text: #22252a;
+      --muted: #646059;
+      --border: #ddd6cb;
+      --accent: #b85c38;
+      --accent-soft: #f6ebe4;
+      --live-bg: #e7f4ed;
+      --live-text: #1E6B47;
+      --mvp-bg: #EEF1F6;
+      --mvp-text: #3B4C6B;
+      --inactive-bg: #EFECE6;
+      --inactive-text: #6B655B;
+      --wip-bg: #FDF3E3;
+      --wip-text: #9A5B13;
+      --radius: 12px;
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      padding: 24px;
-      background: #f5f2ed;
+      padding: 40px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #2b2a29;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+      line-height: 1.55;
     }
 
-    .duhong-card {
-      width: 100%;
-      max-width: 720px;
-      background: #ffffff;
-      border: 1px solid #d6cfc5;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(43, 42, 41, 0.06);
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
     }
 
-    .duhong-header {
+    header {
+      margin-bottom: 36px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: baseline;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 24px rgba(34, 37, 42, 0.05);
+    }
+
+    .card-flagship {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
+      border-color: var(--accent);
+    }
+
+    .card-top h3 {
+      margin: 8px 0 6px;
+      font-size: 19px;
+    }
+
+    .card-top p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .category {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-live {
+      background: var(--live-bg);
+      color: var(--live-text);
+    }
+
+    .badge-mvp {
+      background: var(--mvp-bg);
+      color: var(--mvp-text);
+    }
+
+    .badge-inactive {
+      background: var(--inactive-bg);
+      color: var(--inactive-text);
+    }
+
+    .badge-wip {
+      background: var(--wip-bg);
+      color: var(--wip-text);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .card-footer a {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--text);
+    }
+
+    .wip-status {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .wip-extra {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .wip-extra {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Virtuális Dühöngő – főoldali pofozható modul */
+    .duhongo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(34, 37, 42, 0.05);
+      user-select: none;
+    }
+
+    .duhongo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
 
-    .duhong-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #8c6d5a;
-      margin-bottom: 4px;
-    }
-
-    .duhong-title {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .duhong-modes {
+    .duhongo-tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .duhongo-tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .duhongo-tab.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    .slap-strip {
+      position: relative;
+      height: 112px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
       margin-bottom: 14px;
     }
 
-    .mode-btn {
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid #d6cfc5;
-      background: #f5f2ed;
-      color: #2b2a29;
-      cursor: pointer;
-      transition: all 0.15s ease;
+    .slap-fish {
+      font-size: 52px;
+      transition: transform 0.12s ease;
+      pointer-events: none;
     }
 
-    .mode-btn:hover {
-      border-color: #2b2a29;
+    .slap-note {
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .mode-btn.active {
-      background: #2b2a29;
-      color: #ffffff;
-      border-color: #2b2a29;
+    .slap-hit {
+      position: absolute;
+      font-weight: 800;
+      color: var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.25s ease;
     }
 
-    .arena-frame-wrap {
+    .slap-hit.show {
+      opacity: 1;
+      transform: translateY(-18px) scale(1.1);
+    }
+
+    .duhongo-frame-wrap {
       width: 100%;
-      height: 460px;
-      border: 1px solid #e2dbd0;
+      height: 440px;
+      border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
-      background: #faf8f5;
-      position: relative;
+      background: var(--bg);
     }
 
-    .arena-frame-wrap iframe {
+    .duhongo-frame-wrap iframe {
       width: 100%;
       height: 100%;
       border: none;
       display: block;
     }
 
-    .coming-soon {
+    .tree-panel {
       display: none;
-      width: 100%;
       height: 100%;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      flex-direction: column;
       text-align: center;
       padding: 24px;
-      color: #5c564f;
+      color: var(--muted);
     }
 
-    .coming-soon .icon {
-      font-size: 56px;
-      margin-bottom: 12px;
-    }
-
-    .coming-soon h3 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      color: #2b2a29;
-    }
-
-    .coming-soon p {
-      margin: 0;
-      font-size: 14px;
-      max-width: 340px;
-      line-height: 1.5;
-    }
-
-    .duhong-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
+    footer {
+      margin-top: 48px;
+      color: var(--muted);
       font-size: 13px;
-      color: #706a62;
-    }
-
-    .duhong-link {
-      font-weight: 700;
-      color: #2b2a29;
-      text-decoration: none;
-      border-bottom: 2px solid #2b2a29;
-      padding-bottom: 1px;
-    }
-
-    .duhong-link:hover {
-      color: #b85c38;
-      border-color: #b85c38;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <section class="duhong-card" id="virtualis-duhongo">
-    <div class="duhong-header">
-      <div>
-        <span class="duhong-tag">Interaktív mini-app gyűjtemény</span>
-        <h2 class="duhong-title">Virtuális Dühöngő</h2>
+  <main class="container">
+    <header>
+      <h1>Renazzard</h1>
+      <p>Kísérletek, bővítmények és miniprojektek egy helyen.</p>
+    </header>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Kiemelt és elérhető projektek</h2>
       </div>
-    </div>
+      <div class="grid">
+        <article class="card card-flagship">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Chrome Bővítmény</span>
+              <span class="badge badge-live">Zászlóshajó</span>
+            </div>
+            <h3>FurniPick</h3>
+            <p>Bútorok, árak, méretek és linkek mentése táblákba, exportálható formátumokban.</p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Aktív</span>
+            <a href="https://tajthydesign-svg.github.io/Renazzard/" target="_blank" rel="noopener noreferrer">Megnyitás →</a>
+          </div>
+        </article>
 
-    <div class="duhong-modes" role="tablist">
-      <button class="mode-btn active" type="button" data-mode="pofozos">
-        🐟 Pofozós (élő)
-      </button>
-      <button class="mode-btn" type="button" data-mode="karacsonyfa">
-        🎄 Karácsonyfa-dobás
-      </button>
-    </div>
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Márka & Webshop</span>
+              <span class="badge badge-live">Elérhető</span>
+            </div>
+            <h3>SASAPOP</h3>
+            <p>Egyedi kitűzők és kawaii/K-Pop kiegészítők.</p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Elérhető</span>
+          </div>
+        </article>
 
-    <div class="arena-frame-wrap">
-      <iframe
-        id="duhongIframe"
-        src="https://tajthydesign-svg.github.io/d-h-ng-/"
-        title="Virtuális Dühöngő – Pofozós"
-        allow="autoplay; fullscreen"
-        loading="lazy">
-      </iframe>
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Tool</span>
+              <span class="badge badge-inactive">Jelenleg inaktív</span>
+            </div>
+            <h3>Fotómentő</h3>
+            <p>Képek és fotók gyors mentésére, rendszerezésére szolgáló segédeszköz.</p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Jelenleg inaktív</span>
+          </div>
+        </article>
 
-      <div class="coming-soon" id="treePlaceholder">
-        <div class="icon">🎄💨</div>
-        <h3>Karácsonyfa-dobás</h3>
-        <p>A Virtuális Dühöngő következő modulja. Amint felkerül a linkje, itt fog megjelenni élőben.</p>
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Chrome Bővítmény</span>
+              <span class="badge badge-mvp">Teszt Projekt</span>
+            </div>
+            <h3>StepSnap</h3>
+            <p>Gyors lépésrögzítő és munkafolyamat-segédlet.</p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Működő MVP</span>
+          </div>
+        </article>
       </div>
-    </div>
+    </section>
 
-    <div class="duhong-footer">
-      <span>Egérrel vagy érintéssel közvetlenül itt is pofozható.</span>
-      <a
-        href="https://tajthydesign-svg.github.io/d-h-ng-/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="duhong-link">
-        Megnyitás külön ablakban →
-      </a>
-    </div>
-  </section>
+    <section class="section" id="virtualis-duhongo">
+      <div class="section-header">
+        <h2 class="section-title">Virtuális Dühöngő</h2>
+        <span class="wip-status">Pofonok: <strong id="slapCounter">0</strong></span>
+      </div>
+
+      <div class="duhongo-box">
+        <div class="duhongo-top">
+          <div class="duhongo-tabs">
+            <button class="duhongo-tab active" type="button" data-tab="pofozos">Pofozós</button>
+            <button class="duhongo-tab" type="button" data-tab="karacsonyfa">Karácsonyfa-dobás</button>
+          </div>
+          <a href="https://tajthydesign-svg.github.io/d-h-ng-/" target="_blank" rel="noopener noreferrer" class="card-footer">Teljes oldal →</a>
+        </div>
+
+        <div class="slap-strip" id="slapStrip" title="Kattints vagy húzd végig az egeret">
+          <span class="slap-fish" id="slapFish">🐟</span>
+          <span class="slap-hit" id="slapHit">CSATT!</span>
+          <span class="slap-note">Főoldali pofozós sáv</span>
+        </div>
+
+        <div class="duhongo-frame-wrap">
+          <iframe
+            id="duhongoIframe"
+            src="https://tajthydesign-svg.github.io/d-h-ng-/"
+            title="Virtuális Dühöngő – Pofozós"
+            loading="lazy"
+            allow="autoplay; fullscreen">
+          </iframe>
+          <div class="tree-panel" id="treePanel">
+            <div style="font-size:48px; margin-bottom:8px;">🎄</div>
+            <strong>Karácsonyfa-dobás</strong>
+            <span>A Virtuális Dühöngő következő modulja.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Folyamatban lévő projektek</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">Web / Eszköz</span>
+              <span class="badge badge-wip">Fejlesztés alatt</span>
+            </div>
+            <h3>IncognitoPrice</h3>
+            <p>Árösszehasonlító és inkognitó nézetű kísérlet.</p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Fejlesztés alatt</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="category">AI Zene &amp; Klip</span>
+              <span class="badge badge-wip">Fejlesztés alatt</span>
+            </div>
+            <h3>AnetteMusic</h3>
+            <p>AI-kísérletek zenére és klipkészítésre.</p>
+          </div>
+          <div class="card-footer">
+            <span class="wip-status">Fejlesztés alatt</span>
+          </div>
+        </article>
+      </div>
+      <div class="wip-extra"></div>
+    </section>
+
+    <footer>Renazzard</footer>
+  </main>
 
   <script>
     (() => {
-      const buttons = document.querySelectorAll('.mode-btn');
-      const iframe = document.getElementById('duhongIframe');
-      const treePlaceholder = document.getElementById('treePlaceholder');
+      const strip = document.getElementById('slapStrip');
+      const fish = document.getElementById('slapFish');
+      const hit = document.getElementById('slapHit');
+      const counter = document.getElementById('slapCounter');
+      const tabs = document.querySelectorAll('.duhongo-tab');
+      const iframe = document.getElementById('duhongoIframe');
+      const treePanel = document.getElementById('treePanel');
 
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          buttons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
+      let count = 0;
+      let dragging = false;
 
-          const mode = btn.getAttribute('data-mode');
-          if (mode === 'pofozos') {
-            iframe.style.display = 'block';
-            treePlaceholder.style.display = 'none';
-          } else {
-            iframe.style.display = 'none';
-            treePlaceholder.style.display = 'flex';
-          }
+      function slap(x, y) {
+        const rect = strip.getBoundingClientRect();
+        const dir = x - rect.left < rect.width / 2 ? 1 : -1;
+        count += 1;
+        counter.textContent = count;
+
+        fish.style.transform = `translateX(${dir * 34}px) rotate(${dir * 24}deg)`;
+        hit.style.left = `${Math.max(12, Math.min(x - rect.left - 24, rect.width - 80))}px`;
+        hit.style.top = `${Math.max(10, Math.min(y - rect.top - 16, rect.height - 32))}px`;
+        hit.classList.add('show');
+
+        setTimeout(() => {
+          fish.style.transform = 'translateX(0) rotate(0deg)';
+        }, 130);
+        setTimeout(() => {
+          hit.classList.remove('show');
+        }, 280);
+      }
+
+      strip.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        slap(e.clientX, e.clientY);
+      });
+
+      strip.addEventListener('pointermove', (e) => {
+        if (dragging && Math.abs(e.movementX || 0) > 10) {
+          slap(e.clientX, e.clientY);
+          dragging = false;
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        dragging = false;
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const mode = tab.dataset.tab;
+          iframe.style.display = mode === 'pofozos' ? 'block' : 'none';
+          treePanel.style.display = mode === 'karacsonyfa' ? 'flex' : 'none';
         });
       });
     })();
