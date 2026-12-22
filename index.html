@@ -3,526 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Renazzard – Konkrét tool-ok & niche megoldások</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>Virtuális Dühöngő – Renazzard</title>
   <style>
-    :root {
-      --bg: #F6F4F0;
-      --surface: #FFFFFF;
-      --text-main: #22252A;
-      --text-muted: #5C626D;
-      --border: #E2DDD5;
-      --accent: #C86D51;
-      --accent-soft: #FBF4F1;
-      --live-bg: #E6F2EC;
-      --live-text: #1E6B47;
-      --mvp-bg: #EEF1F6;
-      --mvp-text: #3B4C6B;
-      --inactive-bg: #EFECE6;
-      --inactive-text: #6B655B;
-      --wip-bg: #FDF3E3;
-      --wip-text: #9A5B13;
-      --radius: 12px;
-    }
-
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      padding: 48px 20px 80px;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 32px;
-      margin-bottom: 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .eyebrow {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 660px;
-    }
-
-    .section {
-      margin-bottom: 56px;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .section-note {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .grid-live {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    .grid-wip-2x2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
-    @media (max-width: 680px) {
-      .grid-wip-2x2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      margin: 0;
       padding: 24px;
+      background: #f5f2ed;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #2b2a29;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: #C9C1B4;
-      box-shadow: 0 8px 24px rgba(34, 37, 42, 0.05);
-    }
-
-    .card-flagship {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
-      border: 2px solid var(--accent);
-      padding: 30px;
-      box-shadow: 0 10px 28px rgba(200, 109, 81, 0.08);
-    }
-
-    .card-flagship:hover {
-      border-color: var(--accent);
-      box-shadow: 0 14px 32px rgba(200, 109, 81, 0.14);
-    }
-
-    .card-flagship h3 {
-      font-size: 1.5rem;
-    }
-
-    .card-flagship p {
-      font-size: 1rem;
+    .duhong-card {
+      width: 100%;
       max-width: 720px;
+      background: #ffffff;
+      border: 1px solid #d6cfc5;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(43, 42, 41, 0.06);
     }
 
-    .card-top {
-      margin-bottom: 18px;
-    }
-
-    .card-meta {
+    .duhong-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .badge-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .category {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
-    }
-
-    .badge-flagship {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .badge-live {
-      background: var(--live-bg);
-      color: var(--live-text);
-    }
-
-    .badge-mvp {
-      background: var(--mvp-bg);
-      color: var(--mvp-text);
-    }
-
-    .badge-inactive {
-      background: var(--inactive-bg);
-      color: var(--inactive-text);
-    }
-
-    .badge-wip {
-      background: var(--wip-bg);
-      color: var(--wip-text);
-    }
-
-    .card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text-main);
-    }
-
-    .card p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-    }
-
-    .card-footer {
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.85rem;
-    }
-
-    .card-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .card-link:hover {
-      text-decoration: underline;
-    }
-
-    .card-flagship .card-link {
-      background: var(--accent);
-      color: #FFFFFF;
-      padding: 8px 16px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: opacity 0.15s ease;
-    }
-
-    .card-flagship .card-link:hover {
-      opacity: 0.9;
-      text-decoration: none;
-    }
-
-    .wip-status {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-style: italic;
-    }
-
-    .wip-extra {
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
-    @media (max-width: 680px) {
-      .wip-extra {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    footer {
-      margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      align-items: flex-start;
       gap: 12px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    footer a {
-      color: var(--text-main);
+    .duhong-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8c6d5a;
+      margin-bottom: 4px;
+    }
+
+    .duhong-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .duhong-modes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #d6cfc5;
+      background: #f5f2ed;
+      color: #2b2a29;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      border-color: #2b2a29;
+    }
+
+    .mode-btn.active {
+      background: #2b2a29;
+      color: #ffffff;
+      border-color: #2b2a29;
+    }
+
+    .arena-frame-wrap {
+      width: 100%;
+      height: 460px;
+      border: 1px solid #e2dbd0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #faf8f5;
+      position: relative;
+    }
+
+    .arena-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .coming-soon {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #5c564f;
+    }
+
+    .coming-soon .icon {
+      font-size: 56px;
+      margin-bottom: 12px;
+    }
+
+    .coming-soon h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #2b2a29;
+    }
+
+    .coming-soon p {
+      margin: 0;
+      font-size: 14px;
+      max-width: 340px;
+      line-height: 1.5;
+    }
+
+    .duhong-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #706a62;
+    }
+
+    .duhong-link {
+      font-weight: 700;
+      color: #2b2a29;
       text-decoration: none;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid #2b2a29;
+      padding-bottom: 1px;
     }
 
-    footer a:hover {
-      border-color: var(--accent);
+    .duhong-link:hover {
+      color: #b85c38;
+      border-color: #b85c38;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="eyebrow">Renazzard Lab</span>
-      <h1>Konkrét tool-ok, niche megoldások</h1>
-      <p class="subtitle">
-        Regisztrációmentes, felesleges köröktől megtisztított digitális eszközök, böngészőbővítmények és kísérleti projektek.
-      </p>
-    </header>
-
-    <!-- ELÉRHETŐ PROJEKTEK -->
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Elérhető projektek</h2>
-        <span class="section-note">Publikált és használható eszközök</span>
+  <section class="duhong-card" id="virtualis-duhongo">
+    <div class="duhong-header">
+      <div>
+        <span class="duhong-tag">Interaktív mini-app gyűjtemény</span>
+        <h2 class="duhong-title">Virtuális Dühöngő</h2>
       </div>
+    </div>
 
-      <div class="grid-live">
-        <!-- KIEMELT ZÁSZLÓSHAJÓ: FurniPick -->
-        <article class="card card-flagship">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Chrome Bővítmény · Belsőépítészet & Lakberendezés</span>
-              <div class="badge-group">
-                <span class="badge badge-flagship">★ Zászlóshajó</span>
-                <span class="badge badge-live">Elérhető</span>
-              </div>
-            </div>
-            <h3>FurniPick</h3>
-            <p>
-              Belsőépítészeti és lakberendezési gyűjtőeszköz: bútorok, árak, képek és méretek mentése webshopokból egy kattintással, rendezett táblákba és azonnali PDF, ZIP vagy XLS exporttal.
-            </p>
-          </div>
-          <div class="card-footer">
-            <a href="https://chromewebstore.google.com/detail/cimanabemiaegnhgdbmkbpmoalmfddhn?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="card-link">
-              Megnyitás a Chrome Web Store-ban <span>↗</span>
-            </a>
-          </div>
-        </article>
+    <div class="duhong-modes" role="tablist">
+      <button class="mode-btn active" type="button" data-mode="pofozos">
+        🐟 Pofozós (élő)
+      </button>
+      <button class="mode-btn" type="button" data-mode="karacsonyfa">
+        🎄 Karácsonyfa-dobás
+      </button>
+    </div>
 
-        <!-- SASAPOP -->
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Webshop & Creator</span>
-              <span class="badge badge-live">Elérhető</span>
-            </div>
-            <h3>SASAPOP</h3>
-            <p>
-              K-pop és kawaii kitűző webshop és egyedi kitűzőkészítő felület.
-            </p>
-          </div>
-          <div class="card-footer">
-            <a href="https://www.sasapop.hu" target="_blank" rel="noopener noreferrer" class="card-link">
-              www.sasapop.hu <span>↗</span>
-            </a>
-          </div>
-        </article>
+    <div class="arena-frame-wrap">
+      <iframe
+        id="duhongIframe"
+        src="https://tajthydesign-svg.github.io/d-h-ng-/"
+        title="Virtuális Dühöngő – Pofozós"
+        allow="autoplay; fullscreen"
+        loading="lazy">
+      </iframe>
 
-        <!-- Fotómentő -->
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Tool</span>
-              <span class="badge badge-inactive">Jelenleg inaktív</span>
-            </div>
-            <h3>Fotómentő</h3>
-            <p>
-              Képek és fotók gyors mentésére, rendszerezésére szolgáló segédeszköz.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Jelenleg inaktív</span>
-          </div>
-        </article>
-
-        <!-- StepSnap -->
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Chrome Bővítmény</span>
-              <span class="badge badge-mvp">Teszt Projekt</span>
-            </div>
-            <h3>StepSnap</h3>
-            <p>
-              Böngészős kattintások automatikus rögzítése számozott képernyőképekkel és egy kattintásos PDF útmutató exporttal.
-            </p>
-          </div>
-          <div class="card-footer">
-            <a href="https://chromewebstore.google.com/detail/kbimeenjgfbchpfncamogoppipanpofg?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="card-link">
-              Chrome Web Store <span>↗</span>
-            </a>
-          </div>
-        </article>
+      <div class="coming-soon" id="treePlaceholder">
+        <div class="icon">🎄💨</div>
+        <h3>Karácsonyfa-dobás</h3>
+        <p>A Virtuális Dühöngő következő modulja. Amint felkerül a linkje, itt fog megjelenni élőben.</p>
       </div>
-    </section>
+    </div>
 
-    <!-- FOLYAMATBAN LÉVŐ PROJEKTEK (2-2 + IncognitoPrice & AnetteMusic) -->
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Folyamatban lévő projektek</h2>
-        <span class="section-note">Fejlesztés alatt</span>
-      </div>
+    <div class="duhong-footer">
+      <span>Egérrel vagy érintéssel közvetlenül itt is pofozható.</span>
+      <a
+        href="https://tajthydesign-svg.github.io/d-h-ng-/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="duhong-link">
+        Megnyitás külön ablakban →
+      </a>
+    </div>
+  </section>
 
-      <div class="grid-wip-2x2">
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Zenei Tool</span>
-              <span class="badge badge-wip">Fejlesztés alatt</span>
-            </div>
-            <h3>TAKE1</h3>
-            <p>
-              Zenei ötletek gyors megosztására és szavazására szolgáló eszköz zenészeknek.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Fejlesztés alatt</span>
-          </div>
-        </article>
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll('.mode-btn');
+      const iframe = document.getElementById('duhongIframe');
+      const treePlaceholder = document.getElementById('treePlaceholder');
 
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Kártyajáték</span>
-              <span class="badge badge-wip">Fejlesztés alatt</span>
-            </div>
-            <h3>sPakli</h3>
-            <p>
-              Beszélgetésindító kártyajáték az építőipari közösséghez.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Fejlesztés alatt</span>
-          </div>
-        </article>
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
 
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Turizmus</span>
-              <span class="badge badge-wip">Fejlesztés alatt</span>
-            </div>
-            <h3>Eiffel3D</h3>
-            <p>
-              Közös pixelgyűjtő applikáció a turizmusban: egy-egy épület közös képét állítja össze a turisták fotóiból.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Fejlesztés alatt</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Videó Tool</span>
-              <span class="badge badge-wip">Fejlesztés alatt</span>
-            </div>
-            <h3>Eelsrewind</h3>
-            <p>
-              Valós videó-visszatekerő képkockáról képkockára mobilra, amellyel az aktuális short vagy videó másodpercről másodpercre oda-vissza tekerhető.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Fejlesztés alatt</span>
-          </div>
-        </article>
-      </div>
-
-      <div class="wip-extra">
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Chrome Bővítmény</span>
-              <span class="badge badge-wip">Fejlesztés alatt</span>
-            </div>
-            <h3>IncognitoPrice</h3>
-            <p>
-              Online árak ellenőrzése és összehasonlítása tiszta böngészői környezetben.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Fejlesztés alatt</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">AI Zene & Klip</span>
-              <span class="badge badge-wip">Fejlesztés alatt</span>
-            </div>
-            <h3>AnetteMusic</h3>
-            <p>
-              AI-kísérletek zenére és klipkészítésre.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Fejlesztés alatt</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <footer>
-      <span>© 2026 Renazzard – Tajthy Renátó</span>
-      <span>
-        <a href="https://www.falmogott.hu" target="_blank" rel="noopener noreferrer">Fal Mögött</a> · <a href="https://renatotajthy.com" target="_blank" rel="noopener noreferrer">renatotajthy.com</a>
-      </span>
-    </footer>
-  </div>
+          const mode = btn.getAttribute('data-mode');
+          if (mode === 'pofozos') {
+            iframe.style.display = 'block';
+            treePlaceholder.style.display = 'none';
+          } else {
+            iframe.style.display = 'none';
+            treePlaceholder.style.display = 'flex';
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
