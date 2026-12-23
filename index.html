@@ -3,520 +3,601 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Renazzard – Projektek</title>
+  <title>RENAZZARD — Tajthy Renátó | Szakmai portfólió & local-first műhely</title>
   <style>
     :root {
-      --bg: #f4f1ec;
-      --surface: #ffffff;
-      --text: #22252a;
-      --muted: #646059;
-      --border: #ddd6cb;
-      --accent: #b85c38;
-      --accent-soft: #f6ebe4;
-      --live-bg: #e7f4ed;
-      --live-text: #1E6B47;
-      --mvp-bg: #EEF1F6;
-      --mvp-text: #3B4C6B;
-      --inactive-bg: #EFECE6;
-      --inactive-text: #6B655B;
-      --wip-bg: #FDF3E3;
-      --wip-text: #9A5B13;
-      --radius: 12px;
+      --paper: #F4F3EF;
+      --surface: #FFFFFF;
+      --ink: #141413;
+      --muted: #5C5B56;
+      --rule: #D8D5CC;
+      --accent: #1E4D3B;
+      --max: 1120px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      padding: 40px 20px 64px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
       line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1020px;
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: var(--max);
       margin: 0 auto;
+      padding: 0 24px;
     }
 
-    header {
-      margin-bottom: 36px;
+    /* Fejléc / Navigáció */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--paper);
+      border-bottom: 1px solid var(--ink);
     }
 
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 32px;
-      letter-spacing: -0.02em;
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 64px;
+      flex-wrap: wrap;
     }
 
-    header p {
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .crop-mark {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-top: 2px solid var(--ink);
+      border-left: 2px solid var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav a:hover {
+      border-bottom-color: var(--ink);
+    }
+
+    .nav .nav-satellite {
+      padding: 5px 10px;
+      border: 1px solid var(--ink);
+      font-size: 13px;
+    }
+
+    /* Szekciók */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-label {
       margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
-    .section {
-      margin-bottom: 40px;
+    /* Hős sáv */
+    .hero {
+      padding: 64px 0 56px;
     }
 
-    .section-header {
+    .hero-meta {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
 
-    .section-title {
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      background: var(--paper);
+    }
+
+    .tag--active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 4.2vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 22ch;
+    }
+
+    .hero-lead {
       margin: 0;
-      font-size: 20px;
+      max-width: 62ch;
+      font-size: 18px;
+      color: var(--muted);
     }
 
-    .grid {
+    /* Zászlóshajó kártya */
+    .flagship {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
+      grid-template-columns: 1.25fr 0.75fr;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      margin-bottom: 20px;
     }
 
-    @media (max-width: 680px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+    .flagship-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .flagship h2 {
+      margin: 10px 0 10px;
+      font-size: 28px;
+      letter-spacing: -0.015em;
+    }
+
+    .flagship p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    .flagship-media {
+      border-left: 1px solid var(--ink);
+      background: var(--paper);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* Kártyarács */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+      border: 1px solid var(--ink);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 8px 24px rgba(34, 37, 42, 0.05);
     }
 
-    .card-flagship {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
-      border-color: var(--accent);
-    }
-
-    .card-top h3 {
-      margin: 8px 0 6px;
-      font-size: 19px;
-    }
-
-    .card-top p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .card-meta {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .category {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .badge-live {
-      background: var(--live-bg);
-      color: var(--live-text);
-    }
-
-    .badge-mvp {
-      background: var(--mvp-bg);
-      color: var(--mvp-text);
-    }
-
-    .badge-inactive {
-      background: var(--inactive-bg);
-      color: var(--inactive-text);
-    }
-
-    .badge-wip {
-      background: var(--wip-bg);
-      color: var(--wip-text);
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-
-    .card-footer a {
-      color: var(--text);
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1.5px solid var(--text);
-    }
-
-    .wip-status {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .wip-extra {
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
-    @media (max-width: 680px) {
-      .wip-extra {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Virtuális Dühöngő – főoldali pofozható modul */
-    .duhongo-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(34, 37, 42, 0.05);
-      user-select: none;
-    }
-
-    .duhongo-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .duhongo-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .duhongo-tab {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .duhongo-tab.active {
-      background: var(--text);
-      color: var(--surface);
-      border-color: var(--text);
-    }
-
-    .slap-strip {
-      position: relative;
-      height: 112px;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      background: var(--bg);
+    .frame-16-10 {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      overflow: hidden;
-      margin-bottom: 14px;
     }
 
-    .slap-fish {
-      font-size: 52px;
-      transition: transform 0.12s ease;
-      pointer-events: none;
-    }
-
-    .slap-note {
-      position: absolute;
-      right: 14px;
-      bottom: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .slap-hit {
-      position: absolute;
-      font-weight: 800;
-      color: var(--accent);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.25s ease;
-    }
-
-    .slap-hit.show {
-      opacity: 1;
-      transform: translateY(-18px) scale(1.1);
-    }
-
-    .duhongo-frame-wrap {
-      width: 100%;
-      height: 440px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--bg);
-    }
-
-    .duhongo-frame-wrap iframe {
+    .frame-16-10 img {
       width: 100%;
       height: 100%;
-      border: none;
+      object-fit: cover;
       display: block;
     }
 
-    .tree-panel {
-      display: none;
-      height: 100%;
+    .icon-slot {
+      width: 64px;
+      height: 64px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .icon-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .card-body {
+      padding: 22px;
+      display: flex;
       flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card h3 {
+      margin: 4px 0 0;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      margin-top: 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .btn:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Labor blokk */
+    .lab-box {
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .lab-box h2 {
+      margin: 8px 0 10px;
+      font-size: 26px;
+    }
+
+    .lab-modules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .lab-visual {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
       text-align: center;
-      padding: 24px;
+      font-size: 13px;
       color: var(--muted);
     }
 
-    footer {
-      margin-top: 48px;
+    /* Minimális "Miken dolgozom még" sáv — kép és gomb nélkül */
+    .wip-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    .wip-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .wip-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .wip-sub {
+      font-weight: 400;
       color: var(--muted);
+    }
+
+    .wip-status {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Szatellit / Háttér */
+    .satellite {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      padding: 28px 32px;
+    }
+
+    .satellite h2 {
+      margin: 6px 0 6px;
+      font-size: 22px;
+    }
+
+    .satellite p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+
+    footer {
+      padding: 28px 0 44px;
       font-size: 13px;
-      text-align: center;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .flagship,
+      .lab-box {
+        grid-template-columns: 1fr;
+      }
+
+      .flagship-media {
+        border-left: 0;
+        border-top: 1px solid var(--ink);
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1>Renazzard</h1>
-      <p>Kísérletek, bővítmények és miniprojektek egy helyen.</p>
-    </header>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="crop-mark" aria-hidden="true"></span>
+        <span>RENAZZARD</span>
+      </a>
+      <nav class="nav" aria-label="Fő navigáció">
+        <a href="#projektek">Projektek</a>
+        <a href="#labor">Labor</a>
+        <a href="#miken-dolgozom">Miken dolgozom</a>
+        <a class="nav-satellite" href="https://falmogott.hu/" target="_blank" rel="noopener noreferrer">Fal Mögött ↗</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Kiemelt és elérhető projektek</h2>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-meta">
+          <span class="tag tag--active">Local-first</span>
+          <span class="tag">GitHub Pages</span>
+          <span class="tag">Belsőépítészet & rendszerek</span>
+        </div>
+        <h1>Tértervezői pontosság, helyi-első eszközök és kísérleti felületek.</h1>
+        <p class="hero-lead">
+          Okleveles belsőépítészként és építőként a szakmai kivitelezési világ mellett olyan böngészős eszközöket,
+          tárgyi kiadásokat és interaktív kísérleteket építek, amelyek felesleges szerverfüggőség nélkül működnek.
+        </p>
       </div>
-      <div class="grid">
-        <article class="card card-flagship">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Chrome Bővítmény</span>
-              <span class="badge badge-live">Zászlóshajó</span>
+    </section>
+
+    <section id="projektek">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">Kiemelt és beköthető projektek</p>
+        </div>
+
+        <article class="flagship">
+          <div class="flagship-body">
+            <div>
+              <span class="tag tag--active">Zászlóshajó · Aktív</span>
+              <h2>FurniPick</h2>
+              <p>Bútorok, árak, méretek és linkek mentése táblákba, exportálható formátumokban (PDF, ZIP, CSV, XLS).</p>
             </div>
-            <h3>FurniPick</h3>
-            <p>Bútorok, árak, méretek és linkek mentése táblákba, exportálható formátumokban.</p>
+            <a class="btn" href="https://chromewebstore.google.com/detail/cimanabemiaegnhgdbmkbpmoalmfddhn?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">
+              Megnyitás a Chrome Web Store-ban ↗
+            </a>
           </div>
-          <div class="card-footer">
-            <span class="wip-status">Aktív</span>
-            <a href="https://tajthydesign-svg.github.io/Renazzard/" target="_blank" rel="noopener noreferrer">Megnyitás →</a>
+          <div class="flagship-media">
+            <div class="icon-slot" aria-label="FurniPick ikonhely">FP</div>
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Márka & Webshop</span>
-              <span class="badge badge-live">Elérhető</span>
+        <div class="grid-3">
+          <article class="card">
+            <div class="frame-16-10">
+              <div class="icon-slot" aria-label="SASAPOP ikonhely">SP</div>
             </div>
-            <h3>SASAPOP</h3>
-            <p>Egyedi kitűzők és kawaii/K-Pop kiegészítők.</p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Elérhető</span>
-          </div>
-        </article>
+            <div class="card-body">
+              <span class="tag tag--active">Elérhető</span>
+              <h3>SASAPOP</h3>
+              <p>Egyedi kitűzők és kawaii/K-Pop kiegészítők saját márka- és webshop-világgal.</p>
+              <a class="btn" href="https://sasapop.hu/" target="_blank" rel="noopener noreferrer">Webshop ↗</a>
+            </div>
+          </article>
 
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Tool</span>
-              <span class="badge badge-inactive">Jelenleg inaktív</span>
+          <article class="card">
+            <div class="frame-16-10">
+              <div class="icon-slot" aria-label="StepSnap ikonhely">SS</div>
             </div>
-            <h3>Fotómentő</h3>
-            <p>Képek és fotók gyors mentésére, rendszerezésére szolgáló segédeszköz.</p>
+            <div class="card-body">
+              <span class="tag">Teszt Projekt · Működő MVP</span>
+              <h3>StepSnap</h3>
+              <p>Gyors lépésrögzítő és munkafolyamat-segédlet működő MVP-ként.</p>
+              <a class="btn" href="https://chromewebstore.google.com/detail/kbimeenjgfbchpfncamogoppipanpofg?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Bővítmény ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="frame-16-10">
+              <div class="icon-slot" aria-label="StarPause ikonhely">★</div>
+            </div>
+            <div class="card-body">
+              <span class="tag tag--active">Nyilvános</span>
+              <h3>StarPause</h3>
+              <p>Nyilvános, gyors fókusz- és megállító eszköz a mindennapi munkához.</p>
+              <a class="btn" href="https://star-pause.tajthydesign.workers.dev/" target="_blank" rel="noopener noreferrer">Megnyitás ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="labor">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">Interaktív labor</p>
+        </div>
+        <div class="lab-box">
+          <div>
+            <span class="tag">Interaktív · Moduláris</span>
+            <h2>Virtuális Dühöngő</h2>
+            <p>Moduláris levezetőtér pofozós sávval, karácsonyfa-dobálással és az EelsRewind-del.</p>
+            <div class="lab-modules">
+              <span class="tag">EelsRewind</span>
+              <span class="tag">Pofozós sáv</span>
+              <span class="tag">Karácsonyfa-dobálás</span>
+            </div>
+            <a class="btn" href="https://tajthydesign-svg.github.io/d-h-ng-/" target="_blank" rel="noopener noreferrer">Belépés a laborba ↗</a>
           </div>
-          <div class="card-footer">
+          <div class="lab-visual">
+            <span>Saját modul-vizuál (csak ezen a blokkon belül)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="miken-dolgozom">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">Miken dolgozom még</p>
+        </div>
+        <ul class="wip-list">
+          <li class="wip-item">
+            <span class="wip-name">IncognitoPrice</span>
+            <span class="wip-status">Fejlesztés alatt</span>
+          </li>
+          <li class="wip-item">
+            <span class="wip-name">AnetteMusic</span>
+            <span class="wip-status">Fejlesztés alatt</span>
+          </li>
+          <li class="wip-item">
+            <span class="wip-name">Fotómentő</span>
             <span class="wip-status">Jelenleg inaktív</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Chrome Bővítmény</span>
-              <span class="badge badge-mvp">Teszt Projekt</span>
-            </div>
-            <h3>StepSnap</h3>
-            <p>Gyors lépésrögzítő és munkafolyamat-segédlet.</p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Működő MVP</span>
-          </div>
-        </article>
+          </li>
+          <li class="wip-item">
+            <span class="wip-name">PM <span class="wip-sub">(benne: Szervezet anatómiája)</span></span>
+            <span class="wip-status">Koncepció</span>
+          </li>
+          <li class="wip-item">
+            <span class="wip-name">Eiffel 3D</span>
+            <span class="wip-status">Koncepció</span>
+          </li>
+          <li class="wip-item">
+            <span class="wip-name">TAKE1</span>
+            <span class="wip-status">Koncepció</span>
+          </li>
+          <li class="wip-item">
+            <span class="wip-name">Itt Lakik Mama</span>
+            <span class="wip-status">Fiókban</span>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section class="section" id="virtualis-duhongo">
-      <div class="section-header">
-        <h2 class="section-title">Virtuális Dühöngő</h2>
-        <span class="wip-status">Pofonok: <strong id="slapCounter">0</strong></span>
-      </div>
-
-      <div class="duhongo-box">
-        <div class="duhongo-top">
-          <div class="duhongo-tabs">
-            <button class="duhongo-tab active" type="button" data-tab="pofozos">Pofozós</button>
-            <button class="duhongo-tab" type="button" data-tab="karacsonyfa">Karácsonyfa-dobás</button>
+    <section id="hatter">
+      <div class="wrap">
+        <div class="satellite">
+          <div>
+            <span class="tag">Külön szakmai tengely</span>
+            <h2>Fal Mögött</h2>
+            <p>
+              Felújítási, belsőépítészeti és kivitelezői párbeszéd: TV/podcast, Dél-Alföldi szakmai közösség
+              és az <em>sPakli</em>.
+            </p>
           </div>
-          <a href="https://tajthydesign-svg.github.io/d-h-ng-/" target="_blank" rel="noopener noreferrer" class="card-footer">Teljes oldal →</a>
-        </div>
-
-        <div class="slap-strip" id="slapStrip" title="Kattints vagy húzd végig az egeret">
-          <span class="slap-fish" id="slapFish">🐟</span>
-          <span class="slap-hit" id="slapHit">CSATT!</span>
-          <span class="slap-note">Főoldali pofozós sáv</span>
-        </div>
-
-        <div class="duhongo-frame-wrap">
-          <iframe
-            id="duhongoIframe"
-            src="https://tajthydesign-svg.github.io/d-h-ng-/"
-            title="Virtuális Dühöngő – Pofozós"
-            loading="lazy"
-            allow="autoplay; fullscreen">
-          </iframe>
-          <div class="tree-panel" id="treePanel">
-            <div style="font-size:48px; margin-bottom:8px;">🎄</div>
-            <strong>Karácsonyfa-dobás</strong>
-            <span>A Virtuális Dühöngő következő modulja.</span>
-          </div>
+          <a class="btn" href="https://falmogott.hu/" target="_blank" rel="noopener noreferrer">falmogott.hu ↗</a>
         </div>
       </div>
     </section>
-
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Folyamatban lévő projektek</h2>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Web / Eszköz</span>
-              <span class="badge badge-wip">Fejlesztés alatt</span>
-            </div>
-            <h3>IncognitoPrice</h3>
-            <p>Árösszehasonlító és inkognitó nézetű kísérlet.</p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Fejlesztés alatt</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">AI Zene &amp; Klip</span>
-              <span class="badge badge-wip">Fejlesztés alatt</span>
-            </div>
-            <h3>AnetteMusic</h3>
-            <p>AI-kísérletek zenére és klipkészítésre.</p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Fejlesztés alatt</span>
-          </div>
-        </article>
-      </div>
-      <div class="wip-extra"></div>
-    </section>
-
-    <footer>Renazzard</footer>
   </main>
 
-  <script>
-    (() => {
-      const strip = document.getElementById('slapStrip');
-      const fish = document.getElementById('slapFish');
-      const hit = document.getElementById('slapHit');
-      const counter = document.getElementById('slapCounter');
-      const tabs = document.querySelectorAll('.duhongo-tab');
-      const iframe = document.getElementById('duhongoIframe');
-      const treePanel = document.getElementById('treePanel');
-
-      let count = 0;
-      let dragging = false;
-
-      function slap(x, y) {
-        const rect = strip.getBoundingClientRect();
-        const dir = x - rect.left < rect.width / 2 ? 1 : -1;
-        count += 1;
-        counter.textContent = count;
-
-        fish.style.transform = `translateX(${dir * 34}px) rotate(${dir * 24}deg)`;
-        hit.style.left = `${Math.max(12, Math.min(x - rect.left - 24, rect.width - 80))}px`;
-        hit.style.top = `${Math.max(10, Math.min(y - rect.top - 16, rect.height - 32))}px`;
-        hit.classList.add('show');
-
-        setTimeout(() => {
-          fish.style.transform = 'translateX(0) rotate(0deg)';
-        }, 130);
-        setTimeout(() => {
-          hit.classList.remove('show');
-        }, 280);
-      }
-
-      strip.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        slap(e.clientX, e.clientY);
-      });
-
-      strip.addEventListener('pointermove', (e) => {
-        if (dragging && Math.abs(e.movementX || 0) > 10) {
-          slap(e.clientX, e.clientY);
-          dragging = false;
-        }
-      });
-
-      window.addEventListener('pointerup', () => {
-        dragging = false;
-      });
-
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          tabs.forEach((t) => t.classList.remove('active'));
-          tab.classList.add('active');
-          const mode = tab.dataset.tab;
-          iframe.style.display = mode === 'pofozos' ? 'block' : 'none';
-          treePanel.style.display = mode === 'karacsonyfa' ? 'flex' : 'none';
-        });
-      });
-    })();
-  </script>
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px;">
+      <span>RENAZZARD — Tajthy Renátó</span>
+      <span>#F4F3EF / #141413 · Zéró-szerveres fókusz</span>
+    </div>
+  </footer>
 </body>
 </html>
