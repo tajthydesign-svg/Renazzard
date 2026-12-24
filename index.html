@@ -3,491 +3,1022 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Renazzard – Projektek</title>
+  <title>Renazzard — Tajthy Renátó | Digitális eszközök & kísérletek</title>
+  <meta name="description" content="Tajthy Renátó okleveles belsőépítész gyűjtőoldala: saját fejlesztésű digitális eszközök, böngészőbővítmények, mini-játékok és kísérleti projektek." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f1ec;
+      --bg: #f6f5f2;
       --surface: #ffffff;
-      --text: #22252a;
-      --muted: #646059;
-      --border: #ddd6cb;
-      --accent: #b85c38;
-      --accent-soft: #f6ebe4;
-      --live-bg: #e7f4ed;
-      --live-text: #1E6B47;
-      --mvp-bg: #EEF1F6;
-      --mvp-text: #3B4C6B;
-      --inactive-bg: #EFECE6;
-      --inactive-text: #6B655B;
-      --wip-bg: #FDF3E3;
-      --wip-text: #9A5B13;
-      --radius: 12px;
+      --surface-muted: #efede8;
+      --text: #171614;
+      --text-muted: #5e5b55;
+      --border: #dfdcd5;
+      --border-strong: #c8c3b8;
+      --accent: #c46a10;
+      --accent-dark: #1f1c18;
+      --badge-active-bg: #e7f3ec;
+      --badge-active-text: #1e5c3a;
+      --badge-wip-bg: #f3efe6;
+      --badge-wip-text: #6e5832;
+      --badge-closed-bg: #eceae6;
+      --badge-closed-text: #6e6a63;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --max-w: 1120px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      margin: 0;
-      padding: 40px 20px 64px;
-      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container { max-width: 1020px; margin: 0 auto; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    header { margin-bottom: 36px; }
-    header h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
-    header p { margin: 0; color: var(--muted); }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-    .section { margin-bottom: 40px; }
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 16px;
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 245, 242, 0.88);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
     }
 
-    .section-title { margin: 0; font-size: 20px; }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
 
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--text);
+      display: inline-block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--border-strong);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      max-width: 18ch;
+      margin-bottom: 22px;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 64ch;
+      line-height: 1.68;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #2c2925;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .section-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Flagship Card */
+    .flagship-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 28px;
+      align-items: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .flagship-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 32px rgba(23, 22, 20, 0.05);
+    }
+
+    .logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .logo-box.lg {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+    }
+
+    .logo-box.sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+    }
+
+    .logo-box.clean {
+      background: transparent;
+      border: none;
+    }
+
+    .logo-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .logo-box .icon-pad {
+      width: 24px;
+      height: 24px;
+    }
+
+    .logo-box.sm .icon-pad {
+      width: 20px;
+      height: 20px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-flagship {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .badge-active {
+      background: var(--badge-active-bg);
+      color: var(--badge-active-text);
+    }
+
+    .badge-wip {
+      background: var(--badge-wip-bg);
+      color: var(--badge-wip-text);
+    }
+
+    .badge-closed {
+      background: var(--badge-closed-bg);
+      color: var(--badge-closed-text);
+    }
+
+    .badge-outline {
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      background: transparent;
+    }
+
+    .flagship-body h3 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .flagship-body p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 62ch;
+      margin-bottom: 14px;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .feature-tags span {
+      background: var(--surface-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Project Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    @media (max-width: 680px) {
-      .grid { grid-template-columns: 1fr; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 8px 24px rgba(34, 37, 42, 0.05);
+      gap: 18px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .card-flagship {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
-      border-color: var(--accent);
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
     }
 
-    .flagship-media,
-    .frame-16-10 {
-      width: 100%;
-      margin-bottom: 12px;
+    .card.muted {
+      background: var(--surface-muted);
     }
 
-    .icon-slot {
-      width: 100%;
-      max-width: 240px;
-      height: 76px;
-      border-radius: 10px;
-      overflow: hidden;
+    .card-top {
       display: flex;
-      align-items: center;
-      justify-content: flex-start;
+      align-items: flex-start;
+      gap: 16px;
     }
 
-    .icon-slot svg,
-    .icon-slot img {
-      width: 100%;
-      height: 100%;
-      max-width: 240px;
-      max-height: 76px;
-      object-fit: contain;
-      display: block;
+    .card-title-wrap {
+      flex: 1;
+      min-width: 0;
     }
 
-    .card-top h3 { margin: 8px 0 6px; font-size: 19px; }
-    .card-top p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .card-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-
-    .category {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 4px;
     }
 
-    .badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-top: 12px;
     }
-
-    .badge-live { background: var(--live-bg); color: var(--live-text); }
-    .badge-mvp { background: var(--mvp-bg); color: var(--mvp-text); }
-    .badge-inactive { background: var(--inactive-bg); color: var(--inactive-text); }
-    .badge-wip { background: var(--wip-bg); color: var(--wip-text); }
 
     .card-footer {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 500;
     }
 
-    .card-footer a,
-    a.inline-link {
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       color: var(--text);
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1.5px solid var(--text);
-      font-size: 13px;
     }
 
-    .wip-status { color: var(--muted); font-weight: 500; }
-
-    .duhongo-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(34, 37, 42, 0.05);
-      user-select: none;
+    .card-link:hover {
+      text-decoration: underline;
     }
 
-    .duhongo-top {
+    /* Slap interactive pill */
+    .slap-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
     }
 
-    .duhongo-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .duhongo-tab {
-      border: 1px solid var(--border);
-      background: var(--bg);
+    .slap-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
       color: var(--text);
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
-    .duhongo-tab.active {
+    .slap-btn:hover {
       background: var(--text);
-      color: var(--surface);
+      color: #fff;
       border-color: var(--text);
     }
 
-    .slap-strip {
-      position: relative;
-      height: 112px;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      background: var(--bg);
+    .slap-btn:active {
+      transform: scale(0.94);
+    }
+
+    .slap-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Compact WIP cards */
+    .wip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wip-head {
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      overflow: hidden;
-      margin-bottom: 14px;
+      gap: 12px;
     }
 
-    .slap-fish { font-size: 52px; transition: transform 0.12s ease; pointer-events: none; }
-    .slap-note { position: absolute; right: 14px; bottom: 10px; font-size: 12px; color: var(--muted); }
-
-    .slap-hit {
-      position: absolute;
-      font-weight: 800;
-      color: var(--accent);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.25s ease;
+    .wip-head h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
-    .slap-hit.show { opacity: 1; transform: translateY(-18px) scale(1.1); }
-
-    .duhongo-frame-wrap {
-      width: 100%;
-      height: 440px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--bg);
+    .wip-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
-    .duhongo-frame-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+    /* Archive strip */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
 
-    .tree-panel {
-      display: none;
-      height: 100%;
+    .archive-item {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      text-align: center;
-      padding: 24px;
-      color: var(--muted);
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: rgba(239, 237, 232, 0.55);
     }
 
-    footer { margin-top: 48px; color: var(--muted); font-size: 13px; text-align: center; }
+    .archive-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .archive-item h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .archive-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 56px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .flagship-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .grid,
+      .grid-3,
+      .archive-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 14px;
+        font-size: 0.82rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1>Renazzard</h1>
-      <p>Kísérletek, bővítmények és miniprojektek egy helyen.</p>
-    </header>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Renazzard</span>
+      </a>
+      <nav>
+        <a href="#zaszloshajo">Zászlóshajó</a>
+        <a href="#projektek">Projektek</a>
+        <a href="#folyamatban">Folyamatban</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Kiemelt és elérhető projektek</h2>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">Tajthy Renátó · Okleveles belsőépítész</div>
+        <h1>Építés, teremtés és valódi értékadás — digitálisan is.</h1>
+        <p class="hero-lead">
+          Belsőépítészként az építés és a teremtés vezérel. A <strong>Renazzard</strong> a gyűjtőoldalam, ahol mindennapi problémákra építek gyakorlatias tool-okat, böngészőbővítményeket, valamint kisebb játékokkal, programokkal és applikációkkal kísérletezem. Ha közös projektben, együttműködésben vagy fejlesztésben gondolkodsz, nézz körül nyugodtan.
+        </p>
+        <div class="hero-actions">
+          <a href="#projektek" class="btn btn-primary">Projektek megtekintése</a>
+          <a href="https://falmogott.hu/" target="_blank" rel="noopener" class="btn btn-secondary">Fal Mögött TV ↗</a>
+          <a href="mailto:hello@falmogott.hu" class="btn btn-secondary">Kapcsolatfelvétel</a>
+        </div>
       </div>
-      <div class="grid">
-        <article class="card card-flagship">
-          <div class="card-top">
-            <div class="flagship-media">
-              <div class="icon-slot" aria-label="FurniPick logó">
-                <svg viewBox="0 0 240 76" role="img" aria-label="FurniPick logó">
-                  <rect width="240" height="76" rx="10" fill="#22252a" />
-                  <text x="120" y="46" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700">FurniPick</text>
-                </svg>
-              </div>
-            </div>
-            <div class="card-meta">
-              <span class="category">Chrome Bővítmény</span>
-              <span class="badge badge-live">Zászlóshajó</span>
+    </section>
+
+    <!-- Flagship -->
+    <section id="zaszloshajo">
+      <div class="container">
+        <div class="section-head">
+          <h2>Zászlóshajó projekt</h2>
+          <span class="section-sub">Kiemelt Chrome Bővítmény</span>
+        </div>
+
+        <article class="flagship-card">
+          <div class="logo-box lg clean" aria-label="FurniPick logó">
+            <!-- Saját FurniPick logó SVG formában -->
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FurniPick logo">
+              <rect x="2" y="2" width="116" height="116" rx="22" fill="#f1efe9" stroke="#e4e0d8" stroke-width="2"/>
+              <rect x="7" y="7" width="106" height="106" rx="18" fill="#1e1b16"/>
+              <text x="58" y="88" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="80" font-weight="400">F</text>
+              <circle cx="80" cy="84" r="7.5" fill="#c46a10"/>
+            </svg>
+          </div>
+
+          <div class="flagship-body">
+            <div class="badge-row">
+              <span class="badge badge-flagship">Zászlóshajó</span>
+              <span class="badge badge-active">Aktív · Chrome Web Store</span>
             </div>
             <h3>FurniPick</h3>
-            <p>Bútorok, árak, méretek és linkek mentése táblákba, exportálható formátumokban.</p>
+            <p>
+              Belsőépítészeknek, lakberendezőknek és felújítóknak készült böngészőbővítmény. Egy kattintással elmentheted a bútorokat, lámpákat és kiegészítőket árakkal, méretekkel, képekkel és forráslinkekkel együtt, átlátható ügyféltáblákba rendezve — felesleges másolgatás nélkül.
+            </p>
+            <div class="feature-tags">
+              <span>Ügyféltáblák & listák</span>
+              <span>Ár, méret & link mentés</span>
+              <span>PDF / ZIP / CSV / XLS export</span>
+              <span>Regisztrációmentes működés</span>
+            </div>
           </div>
-          <div class="card-footer">
-            <span class="wip-status">Aktív</span>
-            <a href="https://tajthydesign-svg.github.io/Renazzard/" target="_blank" rel="noopener noreferrer">Megnyitás →</a>
-          </div>
-        </article>
 
-        <article class="card">
-          <div class="card-top">
-            <div class="frame-16-10">
-              <div class="icon-slot" aria-label="SASAPOP logó">
-                <svg viewBox="0 0 240 76" role="img" aria-label="SASAPOP logó">
-                  <rect width="240" height="76" rx="10" fill="#b85c38" />
-                  <text x="120" y="46" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700">SASAPOP</text>
-                </svg>
-              </div>
-            </div>
-            <div class="card-meta">
-              <span class="category">Márka & Webshop</span>
-              <span class="badge badge-live">Elérhető</span>
-            </div>
-            <h3>SASAPOP</h3>
-            <p>Egyedi kitűzők és kawaii/K-Pop kiegészítők.</p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Elérhető</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Tool</span>
-              <span class="badge badge-inactive">Jelenleg inaktív</span>
-            </div>
-            <h3>Fotómentő</h3>
-            <p>Képek és fotók gyors mentésére, rendszerezésére szolgáló segédeszköz.</p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Jelenleg inaktív</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="frame-16-10">
-              <div class="icon-slot" aria-label="StepSnap logó">
-                <svg viewBox="0 0 240 76" role="img" aria-label="StepSnap logó">
-                  <rect width="240" height="76" rx="10" fill="#3B4C6B" />
-                  <text x="120" y="46" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700">StepSnap</text>
-                </svg>
-              </div>
-            </div>
-            <div class="card-meta">
-              <span class="category">Chrome Bővítmény</span>
-              <span class="badge badge-mvp">Teszt Projekt</span>
-            </div>
-            <h3>StepSnap</h3>
-            <p>Gyors lépésrögzítő és munkafolyamat-segédlet.</p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Működő MVP</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="frame-16-10">
-              <div class="icon-slot" aria-label="StarPause logó">
-                <svg viewBox="0 0 240 76" role="img" aria-label="StarPause logó">
-                  <rect width="240" height="76" rx="10" fill="#1E6B47" />
-                  <text x="120" y="46" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700">StarPause</text>
-                </svg>
-              </div>
-            </div>
-            <div class="card-meta">
-              <span class="category">Mini-app</span>
-              <span class="badge badge-mvp">Kísérlet</span>
-            </div>
-            <h3>StarPause</h3>
-            <p>Gyors szünet- és fókuszsegédlet.</p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Aktív</span>
+          <div>
+            <a href="https://chromewebstore.google.com/detail/cimanabemiaegnhgdbmkbpmoalmfddhn?utm_source=item-share-cb" target="_blank" rel="noopener" class="btn btn-primary">
+              Megnyitás ↗
+            </a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="virtualis-duhongo">
-      <div class="section-header">
-        <h2 class="section-title">Virtuális Dühöngő</h2>
-        <span class="wip-status">Pofonok: <strong id="slapCounter">0</strong></span>
-      </div>
-
-      <div class="duhongo-box">
-        <div class="duhongo-top">
-          <div class="duhongo-tabs">
-            <button class="duhongo-tab active" type="button" data-tab="pofozos">Pofozós</button>
-            <button class="duhongo-tab" type="button" data-tab="karacsonyfa">Karácsonyfa-dobás</button>
-          </div>
-          <a href="https://tajthydesign-svg.github.io/d-h-ng-/" target="_blank" rel="noopener noreferrer" class="inline-link">Teljes oldal →</a>
+    <!-- Active Projects -->
+    <section id="projektek">
+      <div class="container">
+        <div class="section-head">
+          <h2>Aktív projektek & kísérletek</h2>
+          <span class="section-sub">Élő oldalak, bővítmények & mini-játékok</span>
         </div>
 
-        <div class="slap-strip" id="slapStrip" title="Kattints vagy húzd végig az egeret">
-          <span class="slap-fish" id="slapFish">🐟</span>
-          <span class="slap-hit" id="slapHit">CSATT!</span>
-          <span class="slap-note">Főoldali pofozós sáv</span>
-        </div>
+        <div class="grid">
+          <!-- Fal Mögött -->
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="logo-box" aria-hidden="true">
+                  <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M3 10h18M9 10v10M15 4v6"/>
+                  </svg>
+                </div>
+                <div class="card-title-wrap">
+                  <h3>Fal Mögött</h3>
+                  <div class="badge-row" style="margin-bottom:0;">
+                    <span class="badge badge-active">Aktív · Építőipari projekt</span>
+                  </div>
+                </div>
+              </div>
+              <p>
+                Aktuális építőipari médiaprojektem és szakmai közösségi platformom: terepi interjúk, podcast beszélgetések és szakmai hírek a kivitelezés és belsőépítészet kulisszái mögül.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span class="mono" style="color:var(--text-muted);">falmogott.hu</span>
+              <a href="https://falmogott.hu/" target="_blank" rel="noopener" class="card-link">Megnyitás ↗</a>
+            </div>
+          </article>
 
-        <div class="duhongo-frame-wrap">
-          <iframe
-            id="duhongoIframe"
-            src="https://tajthydesign-svg.github.io/d-h-ng-/"
-            title="Virtuális Dühöngő – Pofozós"
-            loading="lazy"
-            allow="autoplay; fullscreen">
-          </iframe>
-          <div class="tree-panel" id="treePanel">
-            <div style="font-size:48px; margin-bottom:8px;">🎄</div>
-            <strong>Karácsonyfa-dobás</strong>
-            <span>A Virtuális Dühöngő következő modulja.</span>
-          </div>
+          <!-- SASAPOP -->
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="logo-box clean" aria-label="SASAPOP logó">
+                  <!-- Saját SASAPOP logó SVG formában -->
+                  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SASAPOP logo">
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#111111" stroke-width="14"/>
+                    <rect x="51" y="51" width="18" height="18" fill="#111111"/>
+                  </svg>
+                </div>
+                <div class="card-title-wrap">
+                  <h3>SASAPOP</h3>
+                  <div class="badge-row" style="margin-bottom:0;">
+                    <span class="badge badge-active">Elérhető · Webshop</span>
+                  </div>
+                </div>
+              </div>
+              <p>
+                A kislányom saját kitűzős webshopja. A teljes hátteret én építettem fel hozzá: arculat, logó, csomagolás, téma, automatikus e-mail folyamatok és a működő webshop.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span class="mono" style="color:var(--text-muted);">sasapop.hu</span>
+              <a href="https://sasapop.hu/" target="_blank" rel="noopener" class="card-link">Megnyitás ↗</a>
+            </div>
+          </article>
+
+          <!-- StepSnap -->
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="logo-box clean" aria-label="StepSnap logó">
+                  <!-- Saját StepSnap logó SVG formában -->
+                  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StepSnap logo">
+                    <rect x="2" y="2" width="116" height="116" rx="28" fill="#0d1526"/>
+                    <circle cx="48" cy="48" r="30" fill="none" stroke="#2563eb" stroke-width="7"/>
+                    <circle cx="48" cy="48" r="18" fill="none" stroke="#93c5fd" stroke-width="7"/>
+                    <path d="M56 50 L96 76 L76 80 L84 98 L72 103 L64 85 L56 96 Z" fill="#ffffff" stroke="#0d1526" stroke-width="3" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="card-title-wrap">
+                  <h3>StepSnap</h3>
+                  <div class="badge-row" style="margin-bottom:0;">
+                    <span class="badge badge-wip">Teszt Projekt · Működő MVP</span>
+                  </div>
+                </div>
+              </div>
+              <p>
+                Az első Chrome bővítmény próbálkozásom. Működőképes lépésrögzítő, amely sorszámozott képernyőmentéseket készít a munkafolyamatról — még fejlesztésre szorul, inkább kísérletként tekintek rá.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span class="mono" style="color:var(--text-muted);">Chrome Web Store</span>
+              <a href="https://chromewebstore.google.com/detail/kbimeenjgfbchpfncamogoppipanpofg?utm_source=item-share-cb" target="_blank" rel="noopener" class="card-link">Megnyitás ↗</a>
+            </div>
+          </article>
+
+          <!-- StarPause -->
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="logo-box" style="background:#171614; border-color:#171614;" aria-label="StarPause logó">
+                  <!-- Sárga 5 ágú pixeles csillag -->
+                  <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="StarPause pixeles csillag" style="width:38px; height:38px;">
+                    <rect x="7" y="1" width="2" height="2" fill="#facc15"/>
+                    <rect x="6" y="3" width="4" height="2" fill="#facc15"/>
+                    <rect x="1" y="5" width="14" height="2" fill="#facc15"/>
+                    <rect x="3" y="7" width="10" height="2" fill="#facc15"/>
+                    <rect x="4" y="9" width="8" height="2" fill="#facc15"/>
+                    <rect x="3" y="11" width="3" height="2" fill="#facc15"/>
+                    <rect x="10" y="11" width="3" height="2" fill="#facc15"/>
+                    <rect x="2" y="13" width="2" height="2" fill="#facc15"/>
+                    <rect x="12" y="13" width="2" height="2" fill="#facc15"/>
+                  </svg>
+                </div>
+                <div class="card-title-wrap">
+                  <h3>StarPause</h3>
+                  <div class="badge-row" style="margin-bottom:0;">
+                    <span class="badge badge-active">Aktív · Mini-játék</span>
+                  </div>
+                </div>
+              </div>
+              <p>
+                Az első „játék” kezdeményem: egy rövid, meditatív fókuszszünet, ahol mind a 88 csillagképet összekötözgetve lehet kicsit kikapcsolni a mindennapi zajból.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span class="mono" style="color:var(--text-muted);">star-pause</span>
+              <a href="https://star-pause.tajthydesign.workers.dev/" target="_blank" rel="noopener" class="card-link">Indítás ↗</a>
+            </div>
+          </article>
+
+          <!-- Virtuális Dühöngő / Pofozós -->
+          <article class="card" style="grid-column: 1 / -1;">
+            <div>
+              <div class="card-top">
+                <div class="logo-box" aria-hidden="true">
+                  <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6.5 12c2.5-4 8-5 12.5-1.5-4.5 3.5-10 2.5-12.5-1.5Z"/>
+                    <path d="M6.5 12 3 9v6l3.5-3Z"/>
+                    <circle cx="15" cy="11.2" r="0.8" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div class="card-title-wrap">
+                  <h3>Virtuális Dühöngő — Pofozós</h3>
+                  <div class="badge-row" style="margin-bottom:0;">
+                    <span class="badge badge-active">Aktív · Kísérlet</span>
+                    <span class="badge badge-outline">Stresszlevezető</span>
+                  </div>
+                </div>
+              </div>
+              <p>
+                Egy könnyed online dühöngő első modulja, ahol ha kicsit ideges vagy, egy ponttyal lehet pofozkodni a böngészőben. Egy gyors, humoros kísérlet azonnali feszültséglevezetésre.
+              </p>
+            </div>
+            <div class="card-footer">
+              <div class="slap-bar">
+                <button type="button" class="slap-btn" id="slapBtn">CSATT!</button>
+                <span class="slap-count">Pofonok: <strong id="slapCount">0</strong></span>
+              </div>
+              <a href="https://tajthydesign-svg.github.io/d-h-ng-/" target="_blank" rel="noopener" class="card-link">Teljes oldal ↗</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Folyamatban lévő projektek</h2>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">Web / Eszköz</span>
-              <span class="badge badge-wip">Fejlesztés alatt</span>
-            </div>
-            <h3>IncognitoPrice</h3>
-            <p>Árösszehasonlító és inkognitó nézetű kísérlet.</p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Fejlesztés alatt</span>
-          </div>
-        </article>
+    <!-- In Progress -->
+    <section id="folyamatban">
+      <div class="container">
+        <div class="section-head">
+          <h2>Folyamatban lévő projektek</h2>
+          <span class="section-sub">Koncepciók & fejlesztés alatt</span>
+        </div>
 
-        <article class="card">
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="category">AI Zene & Klip</span>
-              <span class="badge badge-wip">Fejlesztés alatt</span>
+        <div class="grid-3">
+          <!-- Anett Music -->
+          <article class="wip-card">
+            <div class="wip-head">
+              <div class="logo-box sm" aria-hidden="true">
+                <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V6l10-2v12"/>
+                  <circle cx="6.5" cy="18" r="2.5"/>
+                  <circle cx="16.5" cy="16" r="2.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Anett Music</h3>
+                <span class="badge badge-wip">Fejlesztés alatt</span>
+              </div>
             </div>
-            <h3>AnetteMusic</h3>
-            <p>AI-kísérletek zenére és klipkészítésre.</p>
-          </div>
-          <div class="card-footer">
-            <span class="wip-status">Fejlesztés alatt</span>
-          </div>
-        </article>
+            <p>A feleségem zenei projektje — kísérletek AI-alapú zenekészítéssel és vizuális klipekkel.</p>
+          </article>
+
+          <!-- TakeOne -->
+          <article class="wip-card">
+            <div class="wip-head">
+              <div class="logo-box sm" aria-hidden="true">
+                <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="3" width="6" height="11" rx="3"/>
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>
+                </svg>
+              </div>
+              <div>
+                <h3>TakeOne</h3>
+                <span class="badge badge-wip">Fejlesztés alatt</span>
+              </div>
+            </div>
+            <p>Platform zenészeknek rapid számkezdemények és gyors zenei ötletek egymással való megosztásához.</p>
+          </article>
+
+          <!-- Eiffel3D -->
+          <article class="wip-card">
+            <div class="wip-head">
+              <div class="logo-box sm" aria-hidden="true">
+                <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2 4 7v10l8 5 8-5V7l-8-5Z"/>
+                  <path d="M12 22V12M20 7l-8 5-8-5"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Eiffel3D</h3>
+                <span class="badge badge-wip">Fejlesztés alatt</span>
+              </div>
+            </div>
+            <p>Turizmusra épülő platform, amely egy-egy híres épületről készült milliók fotóit gyűjti össze közös 3D modellé.</p>
+          </article>
+
+          <!-- PM -->
+          <article class="wip-card">
+            <div class="wip-head">
+              <div class="logo-box sm" aria-hidden="true">
+                <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <path d="M3 10h10M13 3v18M13 14h8"/>
+                </svg>
+              </div>
+              <div>
+                <h3>PM</h3>
+                <span class="badge badge-wip">Fejlesztés alatt</span>
+              </div>
+            </div>
+            <p>Lakásfelújító szimuláció — szakmai folyamatok, függőségek és erőforrások vizuális modellezése.</p>
+          </article>
+
+          <!-- Itt Lakik Mama -->
+          <article class="wip-card">
+            <div class="wip-head">
+              <div class="logo-box sm" aria-hidden="true">
+                <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c1.6 2 2 3.6 2 4.8a2 2 0 1 1-4 0C10 6.6 10.4 5 12 3Z"/>
+                  <rect x="9" y="12" width="6" height="9" rx="1"/>
+                  <path d="M7 21h10"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Itt Lakik Mama</h3>
+                <span class="badge badge-wip">Fejlesztés alatt</span>
+              </div>
+            </div>
+            <p>A gyászkultúrát erősítő, csendes és méltó online emlékhely-miniplatform.</p>
+          </article>
+
+          <!-- LaunchingCard -->
+          <article class="wip-card">
+            <div class="wip-head">
+              <div class="logo-box sm" aria-hidden="true">
+                <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="M3 10h18M8 3v4M16 3v4"/>
+                </svg>
+              </div>
+              <div>
+                <h3>LaunchingCard</h3>
+                <span class="badge badge-wip">Fejlesztés alatt</span>
+              </div>
+            </div>
+            <p>Eseményváró és emlékőrző kártyaprojekt különleges pillanatokhoz és közös mérföldkövekhez.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <footer>Renazzard</footer>
+    <!-- Closed Projects -->
+    <section id="lezart">
+      <div class="container">
+        <div class="section-head">
+          <h2>Lezárt kísérletek</h2>
+          <span class="section-sub">Archivált projektek</span>
+        </div>
+
+        <div class="archive-grid">
+          <div class="archive-item">
+            <div class="archive-left">
+              <div class="logo-box sm" aria-hidden="true">
+                <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3>IncognitoPrice</h3>
+                <p>Árösszehasonlító és inkognitó nézetű webes kísérlet.</p>
+              </div>
+            </div>
+            <span class="badge badge-closed">Lezárva</span>
+          </div>
+
+          <div class="archive-item">
+            <div class="archive-left">
+              <div class="logo-box sm" aria-hidden="true">
+                <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <circle cx="8.5" cy="10" r="1.5"/>
+                  <path d="m21 15-5-5L5 19"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Fotómentő</h3>
+                <p>Képek és fotók gyors mentésére, rendszerezésére szolgáló segédeszköz.</p>
+              </div>
+            </div>
+            <span class="badge badge-closed">Lezárva</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <footer id="kapcsolat">
+    <div class="container footer-inner">
+      <div>
+        <strong>Renazzard</strong> · Tajthy Renátó — Okleveles belsőépítész
+      </div>
+      <div class="footer-links">
+        <a href="https://falmogott.hu/" target="_blank" rel="noopener">falmogott.hu</a>
+        <a href="https://sasapop.hu/" target="_blank" rel="noopener">sasapop.hu</a>
+        <a href="mailto:hello@falmogott.hu">hello@falmogott.hu</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    (() => {
-      const strip = document.getElementById('slapStrip');
-      const fish = document.getElementById('slapFish');
-      const hit = document.getElementById('slapHit');
-      const counter = document.getElementById('slapCounter');
-      const tabs = document.querySelectorAll('.duhongo-tab');
-      const iframe = document.getElementById('duhongoIframe');
-      const treePanel = document.getElementById('treePanel');
-
+    (function () {
+      const btn = document.getElementById('slapBtn');
+      const countEl = document.getElementById('slapCount');
       let count = 0;
-      let dragging = false;
 
-      function slap(x, y) {
-        const rect = strip.getBoundingClientRect();
-        const dir = x - rect.left < rect.width / 2 ? 1 : -1;
-        count += 1;
-        counter.textContent = count;
-
-        fish.style.transform = `translateX(${dir * 34}px) rotate(${dir * 24}deg)`;
-        hit.style.left = `${Math.max(12, Math.min(x - rect.left - 24, rect.width - 80))}px`;
-        hit.style.top = `${Math.max(10, Math.min(y - rect.top - 16, rect.height - 32))}px`;
-        hit.classList.add('show');
-
-        setTimeout(() => { fish.style.transform = 'translateX(0) rotate(0deg)'; }, 130);
-        setTimeout(() => { hit.classList.remove('show'); }, 280);
-      }
-
-      strip.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        slap(e.clientX, e.clientY);
-      });
-
-      strip.addEventListener('pointermove', (e) => {
-        if (dragging && Math.abs(e.movementX || 0) > 10) {
-          slap(e.clientX, e.clientY);
-          dragging = false;
-        }
-      });
-
-      window.addEventListener('pointerup', () => { dragging = false; });
-
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          tabs.forEach((t) => t.classList.remove('active'));
-          tab.classList.add('active');
-          const mode = tab.dataset.tab;
-          iframe.style.display = mode === 'pofozos' ? 'block' : 'none';
-          treePanel.style.display = mode === 'karacsonyfa' ? 'flex' : 'none';
+      if (btn && countEl) {
+        btn.addEventListener('click', function () {
+          count += 1;
+          countEl.textContent = count;
         });
-      });
+      }
     })();
   </script>
 </body>
